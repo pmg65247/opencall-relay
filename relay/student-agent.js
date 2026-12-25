@@ -110,7 +110,9 @@ export async function fetchPublic(url, { fetchImpl = globalThis.fetch, onEvent =
     response = await fetchImpl(url, {
       method: "GET",
       mode: "cors",
-      credentials: "omit",
+      // No cookies go to another origin. Same-origin cookies may go along so a
+      // preview gateway or a same-origin static host can keep its own session.
+      credentials: "same-origin",
       cache: "no-store",
       headers: { Accept: "application/json, text/javascript, */*" },
     });

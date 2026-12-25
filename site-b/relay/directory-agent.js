@@ -431,7 +431,7 @@ export function createDirectoryAgent({ dataUrl, fetchImpl = globalThis.fetch, ma
         const started = performance.now();
         let response;
         try {
-          response = await fetchImpl(dataUrl, { credentials: "omit", mode: "cors" });
+          response = await fetchImpl(dataUrl, { credentials: "same-origin", mode: "cors" });
         } catch (error) {
           onEvent({ kind: "http", method: "GET", url: dataUrl, label: "Directory calls data", phase: "error", error: error.message || String(error) });
           throw new RelayProtocolError("data_fetch", "Could not fetch the directory calls data. Check CORS and connectivity.");

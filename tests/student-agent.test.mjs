@@ -135,7 +135,7 @@ test("messages use the relay envelope and replies are checked", () => {
   assert.throws(() => assertDirectoryReply(reply, "matches"), /instead of matches/);
 });
 
-test("fetchPublic records HTTP starts and completions and sends no credentials", async () => {
+test("fetchPublic records HTTP starts and completions and sends no cross-origin credentials", async () => {
   const events = [];
   const seen = [];
   const result = await fetchPublic("https://directory.example/agent-manifest.json", {
@@ -150,7 +150,7 @@ test("fetchPublic records HTTP starts and completions and sends no credentials",
   assert.equal(result.response.status, 200);
   assert.equal(seen[0].init.method, "GET");
   assert.equal(seen[0].init.mode, "cors");
-  assert.equal(seen[0].init.credentials, "omit");
+  assert.equal(seen[0].init.credentials, "same-origin");
   assert.equal(seen[0].init.cache, "no-store");
   assert.match(seen[0].init.headers.Accept, /application\/json/);
   assert.deepEqual(events.map((event) => event.phase), ["start", "done"]);

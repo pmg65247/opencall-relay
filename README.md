@@ -48,7 +48,7 @@ More: [pitch pack](screenshots/05-pitch-pack.png), [directory calls](screenshots
 
 Lettered steps match the diagram:
 
-1. **HTTP GET, only after consent.** Site A fetches, with `mode: "cors"`, `credentials: "omit"` and `cache: "no-store"`:
+1. **HTTP GET, only after consent.** Site A fetches, with `mode: "cors"`, `credentials: "same-origin"` and `cache: "no-store"`. `same-origin` sends no cookies to a different origin; it only lets the page's own origin keep its session, such as a preview gateway when Site B is mounted under `/directory/` on one preview port:
    - `GET {directory}/agent-manifest.json`
    - `GET {directory}/directory_agent.network.json` (the resolved network file named by the manifest)
    - `GET {directory}/relay/directory-agent.js` (declared in `relay_agent.module`; a real cross-origin ES module import)

@@ -309,7 +309,7 @@ test("the directory agent speaks the relay protocol and loads data once", async 
   assert.equal(search.method, "Deterministic rules. No LLM key was used.");
   assert.deepEqual(search.card_fields_read, [...CARD_FIELDS]);
   assert.equal(fetchCalls.length, 1, "calls data is fetched once and reused");
-  assert.equal(fetchCalls[0].init.credentials, "omit");
+  assert.equal(fetchCalls[0].init.credentials, "same-origin", "no cookies go to another origin");
   assert.equal(fetchCalls[0].init.mode, "cors");
   const searchText = JSON.stringify(search);
   for (const secret of ["Private Name", "private@example.com", "SECRET_MARKER_123"]) {
