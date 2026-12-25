@@ -209,7 +209,17 @@ These are the exact steps for Pushpit. Run them from the project folder. They cr
 
 ### 1. Push the main repo (Site A + `site-b/` source + widget + docs)
 
-Create an empty public repo `pmg65247/opencall-relay` on GitHub, then:
+Create an empty public repo `pmg65247/opencall-relay` on GitHub.
+
+**If you are starting from the delivered local repo:** the commit already exists on branch `freebuff/862b748702caa31d3639ec29`, and there is no remote. Run these three lines, then skip the full block below:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/pmg65247/opencall-relay.git
+git push -u origin main
+```
+
+**If you exported the files into a fresh folder** (or want the full sequence), run:
 
 ```bash
 git init -b main
