@@ -1,0 +1,27 @@
+{
+  "name": "opencall-relay-consent",
+  "version": "1.0.0",
+  "description": "Drop-in consent card and raw public manifest reader for OpenCall Relay. No dependencies and no build step.",
+  "type": "module",
+  "license": "MIT",
+  "main": "./opencall-relay-consent.js",
+  "module": "./opencall-relay-consent.js",
+  "style": "./opencall-relay-consent.css",
+  "exports": {
+    ".": "./opencall-relay-consent.js",
+    "./style.css": "./opencall-relay-consent.css"
+  },
+  "files": [
+    "opencall-relay-consent.js",
+    "opencall-relay-consent.css",
+    "index.html",
+    "README.md"
+  ],
+  "keywords": [
+    "consent",
+    "agent",
+    "agentic-web",
+    "static-site",
+    "opencall-relay"
+  ]
+}

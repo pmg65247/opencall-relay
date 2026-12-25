@@ -1,0 +1,78 @@
+{
+  "brand": "OpenCall Relay",
+  "networks": [
+    {
+      "name": "student_agent",
+      "front_man": "student_agent",
+      "hocon": "./student_agent.network.json",
+      "description": "Ask about the demo student card, the limits kept on this side, and how to lock a local application pack for real calls you name.",
+      "tags": ["opencall-relay", "student-portfolio", "open-calls"],
+      "sample_queries": [
+        "What does my student card share with the directory?",
+        "Lock an application pack for the Open Agentic Web Challenge and SyntaxHacks.",
+        "What hard limits stay on my side?",
+        "Send my card to every organizer and apply for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "The optional chat uses local page actions. The Relay Console separately contacts the directory origin after an explicit consent card, following the Relay protocol."
+  },
+  "agent_mcp": {
+    "protocol": "opencall-relay-agent-mcp/v1",
+    "network": "student_agent",
+    "front_man": "student_agent",
+    "available": false,
+    "reason": "Static bundle. A public MCP facade would need an application host."
+  },
+  "relay_agent": {
+    "protocol": "opencall-relay/1",
+    "role": "student_portfolio_agent",
+    "module": "./relay/student-agent.js",
+    "policy": "./relay/directory-ids.js",
+    "note": "Publisher side of the Relay Console. The student's browser exposes only a minimal card to the directory agent after consent."
+  },
+  "theme": {
+    "primary": "#0f6b5f"
+  },
+  "linking": {
+    "protocol": "opencall-relay-link/v1",
+    "exports": [
+      {
+        "network": "student_agent",
+        "front_man": "student_agent",
+        "aliases": ["student_agent", "student_portfolio_agent"],
+        "url": "student_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_student_state",
+      "lock_application_pack"
+    ]
+  }
+}

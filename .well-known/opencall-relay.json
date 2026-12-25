@@ -1,0 +1,18 @@
+{
+  "protocol": "opencall-relay-link/v1",
+  "exports": [
+    {
+      "network": "student_agent",
+      "front_man": "student_agent",
+      "aliases": [
+        "student_agent",
+        "student_portfolio_agent"
+      ],
+      "url": "student_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

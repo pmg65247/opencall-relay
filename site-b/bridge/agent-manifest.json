@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "directory_agent"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

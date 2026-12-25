@@ -1,0 +1,99 @@
+{
+  "captured_at": "2026-12-25T18:10:24.304Z",
+  "sites": {
+    "a": "http://127.0.0.1:8080/",
+    "b": "http://localhost:8081/"
+  },
+  "checks": [
+    {
+      "check": "Student site loads",
+      "ok": true
+    },
+    {
+      "check": "Consent card appears before contact",
+      "ok": true
+    },
+    {
+      "check": "No request made before consent",
+      "ok": true
+    },
+    {
+      "check": "Directory lookup returned matches",
+      "ok": true
+    },
+    {
+      "check": "Raw directory manifest is shown",
+      "ok": true
+    },
+    {
+      "check": "Raw student manifest is shown",
+      "ok": true
+    },
+    {
+      "check": "Log shows A to B hello/search",
+      "ok": true
+    },
+    {
+      "check": "Log shows B to A ready/matches",
+      "ok": true
+    },
+    {
+      "check": "Second consent card appears for the pack",
+      "ok": true
+    },
+    {
+      "check": "Pitch pack built after approval",
+      "ok": true
+    },
+    {
+      "check": "Pitch pack says nothing was sent",
+      "ok": true
+    },
+    {
+      "check": "Log shows negotiate and plan",
+      "ok": true
+    },
+    {
+      "check": "Log shows calls data fetched from Site B",
+      "ok": true
+    },
+    {
+      "check": "Optional spec-shaped chat is mounted",
+      "ok": true
+    },
+    {
+      "check": "Tight date shows too-close or time conflicts",
+      "ok": true
+    },
+    {
+      "check": "Offline directory shows a clear error, not a fake match",
+      "ok": true
+    },
+    {
+      "check": "Error page has no uncaught script error",
+      "ok": true
+    },
+    {
+      "check": "Directory shows ten calls",
+      "ok": true
+    },
+    {
+      "check": "Directory search filters listings",
+      "ok": true
+    },
+    {
+      "check": "Student site has no horizontal overflow at 390 px",
+      "ok": true
+    },
+    {
+      "check": "Directory has no horizontal overflow at 390 px",
+      "ok": true
+    },
+    {
+      "check": "Directory hero, header and buttons fit at 390 px",
+      "ok": true
+    }
+  ],
+  "console_errors": [],
+  "result": "PASS"
+}

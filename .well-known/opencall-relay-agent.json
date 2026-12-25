@@ -1,0 +1,7 @@
+{
+  "protocol": "opencall-relay-agent-mcp/v1",
+  "network": "student_agent",
+  "front_man": "student_agent",
+  "available": false,
+  "reason": "Static bundle. A public MCP facade would need an application host."
+}

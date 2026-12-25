@@ -1,0 +1,23 @@
+{
+  "name": "opencall-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "OpenCall Relay: two static agentic websites where a student portfolio agent and an open-call directory agent find and negotiate fits, with consent before contact.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "check:data": "node scripts/verify-data.mjs",
+    "check:local": "node scripts/check.mjs",
+    "build:networks": "node scripts/build-networks.mjs",
+    "conformance": "node scripts/conformance-local.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.66.1"
+  }
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OpenCall Relay consent widget: a dependency-free consent card and raw public-file reader for static agent sites.">
+    <title>OpenCall Relay consent widget — demo</title>
+    <link rel="stylesheet" href="./opencall-relay-consent.css">
+    <style>
+      :root { --ink: #13212c; --muted: #586773; --line: #d8d1c2; --paper: #f6f3eb; --card: #fffefb; --teal: #0f6b5f; --amber: #d27b2c; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .wrap { width: min(1040px, calc(100% - 32px)); margin: 0 auto; padding: 34px 0 56px; }
+      .eyebrow { margin: 0 0 8px; color: var(--teal); font: 800 11px/1.3 ui-monospace, Menlo, monospace; letter-spacing: 0.1em; text-transform: uppercase; }
+      h1 { margin: 0 0 10px; font: 700 clamp(30px, 4vw, 44px)/1.08 Georgia, "Times New Roman", serif; letter-spacing: -0.025em; }
+      .lead { max-width: 720px; margin: 0 0 24px; color: #3d4c58; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+      .panel { padding: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 16px; }
+      .panel h2 { margin: 0 0 4px; font: 700 22px/1.2 Georgia, "Times New Roman", serif; }
+      .panel p { margin: 0 0 14px; color: var(--muted); font-size: 14px; }
+      .result { margin-top: 12px; padding: 10px 12px; background: #f2fbf8; border: 1px solid #b9ddd4; border-radius: 10px; color: #0d5147; font-size: 14px; font-weight: 600; }
+      button.again { margin-top: 12px; padding: 10px 15px; border: 1px solid var(--teal); border-radius: 9px; background: var(--teal); color: #fff; font: 700 14px/1.2 inherit; cursor: pointer; }
+      button.again:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+      a { color: var(--teal); }
+      .foot { margin-top: 22px; color: var(--muted); font-size: 13px; }
+      @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <p class="eyebrow">OpenCall Relay · reusable widget</p>
+      <h1>A consent card any static site can use.</h1>
+      <p class="lead">This page is a live demo of the same two files that Site A imports. Copy <code>opencall-relay-consent.js</code> and <code>opencall-relay-consent.css</code> into any static site. There is no build step, no dependency and no network call. The demo resolves the card in the browser and shows what a caller would do next.</p>
+
+      <div class="grid">
+        <section class="panel" aria-labelledby="consent-title">
+          <h2 id="consent-title">1. Consent card</h2>
+          <p>Plain words, a clear destination, a list of fields shared, and a list of what stays local.</p>
+          <div id="consent-demo" aria-live="polite"></div>
+          <p class="result" id="result" role="status">Waiting for your choice. Nothing has been sent.</p>
+          <button class="again" id="again" type="button">Show the card again</button>
+        </section>
+
+        <section class="panel" aria-labelledby="manifest-title">
+          <h2 id="manifest-title">2. Raw public-file reader</h2>
+          <p>Shows the exact JSON text that was loaded. It writes with <code>textContent</code>, never with HTML.</p>
+          <div id="manifest-demo"></div>
+        </section>
+      </div>
+
+      <p class="foot">MIT licensed. Part of <a href="../">OpenCall Relay</a>. The card is an interface helper; a site must still wait for <code>allowed</code> before it sends or builds anything. The full integration guide is in <a href="./README.md">widget/README.md</a>.</p>
+    </main>
+
+    <script type="module">
+      import { mountConsentCard, mountManifestViewer } from "./opencall-relay-consent.js";
+
+      const host = document.querySelector("#consent-demo");
+      const result = document.querySelector("#result");
+
+      async function showCard() {
+        result.textContent = "Waiting for your choice. Nothing has been sent.";
+        const choice = await mountConsentCard(host, {
+          headingId: "relay-consent-title",
+          step: "Demo",
+          kicker: "Your permission",
+          title: "Let this student agent ask the directory?",
+          destination: "https://directory.example/",
+          purpose: "Read the directory's public files over HTTP and ask which open calls fit the card below.",
+          sharedFields: [
+            "Age band 18–19 (adult: yes)",
+            "Student: yes · Region: US-NC",
+            "Work modes: online, hybrid · Travel: funded only",
+            "Themes: AI agents, Voice AI, Developer tools, Science",
+            "Team size: 4 · Focus hours: 15 per week",
+            "Stack: JavaScript, Python, GitHub Pages",
+          ],
+          keptLocal: ["Name", "GitHub handle", "School", "Email", "API keys", "Messages to other sites"],
+          note: "This demo sends nothing. In a real site, the caller acts only after you approve.",
+          approveLabel: "Approve this lookup",
+          declineLabel: "Not now",
+        });
+        result.textContent = choice === "allow"
+          ? "You approved. In a real site, the caller now fetches the directory's public files and asks its agent for matches."
+          : "You declined. No request was made and nothing was fetched.";
+      }
+
+      document.querySelector("#again").addEventListener("click", showCard);
+
+      mountManifestViewer(document.querySelector("#manifest-demo"), {
+        title: "Sample public file",
+        meta: "HTTP 200 · sample JSON",
+        href: "../agent-manifest.json",
+        raw: JSON.stringify({
+          brand: "Example directory",
+          relay_agent: {
+            protocol: "opencall-relay/1",
+            module: "./relay/directory-agent.js",
+            data: "./data/calls.json",
+            transport: "peer-module-over-http",
+          },
+          calls: 10,
+        }, null, 2),
+      });
+
+      showCard();
+    </script>
+  </body>
+</html>

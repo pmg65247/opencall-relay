@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 640" width="1120" height="640" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">OpenCall Relay architecture: two origins and one browser consent gate</title>
+  <desc id="arch-desc">Site A, the student origin, loads public files from Site B, the directory origin, over HTTP with CORS. The directory agent module runs in the caller's browser after consent. Two consent cards gate the lookup and the pitch pack. Nothing is emailed, posted or submitted.</desc>
+  <defs>
+    <marker id="arrow-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#0f6b5f"/>
+    </marker>
+    <marker id="arrow-amber" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b7661c"/>
+    </marker>
+    <style>
+      .t { font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Arial, sans-serif; fill: #13212c; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+      .muted { fill: #586773; }
+      .white { fill: #ffffff; }
+      .light { fill: #cfe0ea; }
+      .teal { fill: #0f6b5f; }
+      .teal-light { fill: #7fe0d0; }
+      .amber { fill: #b7661c; }
+    </style>
+  </defs>
+
+  <rect width="1120" height="640" fill="#f6f3eb"/>
+
+  <text x="40" y="34" class="t mono teal" font-size="11" font-weight="700" letter-spacing="1.4">OPENCALL RELAY · HOW TWO ORIGINS TALK</text>
+  <text x="1080" y="34" text-anchor="end" class="t mono muted" font-size="11">Static HTML/JS · no paid service · MIT</text>
+
+  <!-- Caller browser -->
+  <rect x="40" y="50" width="1040" height="42" rx="12" fill="#e8e2d4" stroke="#cfc7b6"/>
+  <circle cx="62" cy="71" r="5" fill="#0f6b5f"/>
+  <text x="78" y="76" class="t" font-size="13.5" font-weight="700">One browser tab on the visitor's device</text>
+  <text x="1060" y="76" text-anchor="end" class="t muted" font-size="12.5">Site A is the caller. The directory agent module runs here too, after consent.</text>
+
+  <!-- Origin A -->
+  <rect x="40" y="118" width="440" height="286" rx="16" fill="#10202c" stroke="#2a4253"/>
+  <text x="62" y="148" class="t mono teal-light" font-size="11" font-weight="700" letter-spacing="1.1">SITE A · STUDENT ORIGIN</text>
+  <text x="62" y="170" class="t white serif" font-size="23" font-weight="700">OpenCall Relay</text>
+  <text x="458" y="170" text-anchor="end" class="t mono light" font-size="11.5">127.0.0.1:8080</text>
+
+  <rect x="62" y="188" width="396" height="52" rx="10" fill="#1a3142" stroke="#315066"/>
+  <text x="78" y="211" class="t white" font-size="13.5" font-weight="700">Relay Console + student_portfolio_agent</text>
+  <text x="78" y="229" class="t light" font-size="11.5">Builds the minimal card. Shows the live log and raw files.</text>
+
+  <rect x="62" y="250" width="396" height="52" rx="10" fill="#1a3142" stroke="#315066"/>
+  <text x="78" y="273" class="t white" font-size="13.5" font-weight="700">Hard limits stay on this side</text>
+  <text x="78" y="291" class="t light" font-size="11.5">18+, student, US-NC, online or funded travel, ≥7 days.</text>
+
+  <rect x="62" y="312" width="396" height="52" rx="10" fill="#173d39" stroke="#2d6a62"/>
+  <text x="78" y="335" class="t teal-light" font-size="12" font-weight="700" letter-spacing="0.4">ONLY 10 CARD FIELDS CAN LEAVE</text>
+  <text x="78" y="353" class="t light" font-size="11.5">Name, handle, school, email, key and messages never enter.</text>
+
+  <text x="62" y="388" class="t light" font-size="11.5">Optional BYOK chat uses local page actions. It does not contact Site B.</text>
+
+  <!-- Origin B -->
+  <rect x="640" y="118" width="440" height="286" rx="16" fill="#10202c" stroke="#2a4253"/>
+  <text x="662" y="148" class="t mono teal-light" font-size="11" font-weight="700" letter-spacing="1.1">SITE B · DIRECTORY ORIGIN</text>
+  <text x="662" y="170" class="t white serif" font-size="23" font-weight="700">OpenCall Directory</text>
+  <text x="1058" y="170" text-anchor="end" class="t mono light" font-size="11.5">localhost:8081</text>
+
+  <rect x="662" y="188" width="396" height="52" rx="10" fill="#1a3142" stroke="#315066"/>
+  <text x="678" y="211" class="t white" font-size="13.5" font-weight="700">agent-manifest.json + network file</text>
+  <text x="678" y="229" class="t light" font-size="11.5">Public, CORS enabled, no key. Names directory_agent.</text>
+
+  <rect x="662" y="250" width="396" height="52" rx="10" fill="#1a3142" stroke="#315066"/>
+  <text x="678" y="273" class="t white" font-size="13.5" font-weight="700">relay/directory-agent.js</text>
+  <text x="678" y="291" class="t light" font-size="11.5">Portable module: hello, search, negotiate. No DOM, no imports.</text>
+
+  <rect x="662" y="312" width="396" height="52" rx="10" fill="#1a3142" stroke="#315066"/>
+  <text x="678" y="335" class="t white" font-size="13.5" font-weight="700">data/calls.json · 10 real calls</text>
+  <text x="678" y="353" class="t light" font-size="11.5">Deadline, prize, eligibility, format, travel, themes, tools, asks.</text>
+
+  <text x="662" y="388" class="t light" font-size="11.5">Static host only. No database and no server-side agent.</text>
+
+  <!-- HTTP arrow A -> B -->
+  <line x1="482" y1="232" x2="638" y2="232" stroke="#0f6b5f" stroke-width="3" marker-end="url(#arrow-teal)"/>
+  <text x="560" y="198" text-anchor="middle" class="t teal" font-size="12" font-weight="800">1 · HTTP GET</text>
+  <text x="560" y="214" text-anchor="middle" class="t muted mono" font-size="9.5">manifest · network</text>
+  <text x="560" y="224" text-anchor="middle" class="t muted mono" font-size="9.5">module · calls</text>
+
+  <!-- Message arrow B -> A -->
+  <line x1="638" y1="300" x2="482" y2="300" stroke="#b7661c" stroke-width="3" marker-end="url(#arrow-amber)"/>
+  <text x="560" y="322" text-anchor="middle" class="t amber" font-size="12" font-weight="800">2 · MESSAGES</text>
+  <text x="560" y="338" text-anchor="middle" class="t muted mono" font-size="9.5">hello · search</text>
+  <text x="560" y="348" text-anchor="middle" class="t muted mono" font-size="9.5">negotiate</text>
+
+  <text x="560" y="278" text-anchor="middle" class="t muted mono" font-size="9">CORS</text>
+  <text x="560" y="290" text-anchor="middle" class="t muted mono" font-size="9">GET only</text>
+
+  <!-- Connector down to gate -->
+  <line x1="260" y1="404" x2="260" y2="440" stroke="#0f6b5f" stroke-width="2" stroke-dasharray="4 4"/>
+  <circle cx="260" cy="424" r="10" fill="#0f6b5f"/>
+  <text x="260" y="428" text-anchor="middle" class="t white mono" font-size="10" font-weight="800">3</text>
+
+  <!-- Consent gate -->
+  <rect x="40" y="444" width="510" height="160" rx="14" fill="#fffefb" stroke="#d8d1c2"/>
+  <rect x="40" y="444" width="7" height="160" rx="3.5" fill="#0f6b5f"/>
+  <text x="64" y="474" class="t mono teal" font-size="10.5" font-weight="800" letter-spacing="1">CONSENT GATE · 4</text>
+  <text x="64" y="499" class="t serif" font-size="21" font-weight="700">Two plain cards, two choices.</text>
+  <text x="64" y="524" class="t muted" font-size="12.5">Card 1 comes before a single request leaves Site A. Decline = zero fetches.</text>
+  <text x="64" y="546" class="t muted" font-size="12.5">Card 2 comes before the pitch pack is built. It stays in this browser tab.</text>
+  <text x="64" y="574" class="t mono" font-size="10.5" font-weight="700" fill="#0f6b5f">RESULTS: FIT SCORE · REASONS · CONFLICTS · PITCH OUTLINE · CHECKLIST</text>
+  <text x="64" y="590" class="t muted" font-size="11.5">Scores are a guide, not an eligibility decision. Effort hours are estimates.</text>
+
+  <!-- Right card -->
+  <rect x="570" y="444" width="510" height="160" rx="14" fill="#10202c" stroke="#2a4253"/>
+  <rect x="570" y="444" width="7" height="160" rx="3.5" fill="#f0b429"/>
+  <text x="594" y="474" class="t mono" font-size="10.5" font-weight="800" letter-spacing="1" fill="#f4c76a">WHERE IT STOPS</text>
+  <text x="594" y="499" class="t white serif" font-size="21" font-weight="700">Nothing is sent or posted.</text>
+  <text x="594" y="524" class="t light" font-size="12.5">No email. No form submission. No organizer contact. No account needed.</text>
+  <text x="594" y="546" class="t light" font-size="12.5">Copy or download the pack yourself. Sending it later needs your own action.</text>
+  <text x="594" y="574" class="t mono" font-size="10.5" font-weight="700" fill="#7fe0d0">SITE B NEVER RECEIVES: CARD HISTORY · CHAT · PACK · API KEYS</text>
+  <text x="594" y="590" class="t light" font-size="11.5">Production note: two GitHub Pages project URLs share pmg65247.github.io.</text>
+
+  <!-- Footer note -->
+  <text x="560" y="626" text-anchor="middle" class="t muted" font-size="11.5">For a true second origin in production, host Site B on another host or custom domain. Set it in config.js or pass ?directory= on Site A.</text>
+</svg>

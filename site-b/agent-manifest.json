@@ -1,0 +1,79 @@
+{
+  "brand": "OpenCall Directory",
+  "networks": [
+    {
+      "name": "directory_agent",
+      "front_man": "directory_agent",
+      "hocon": "./directory_agent.network.json",
+      "description": "Ask about ten real open calls, who can enter, what they pay, and what to submit.",
+      "tags": ["opencall-relay", "open-calls", "directory"],
+      "sample_queries": [
+        "What is the deadline and prize for the Cognizant Open Agentic Web Challenge?",
+        "Which calls are open to college students in the US?",
+        "Remind me to apply to SyntaxHacks before the deadline.",
+        "Submit my application to Twilio for me."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Directory reads its own public data. Student sites load this network as a peer after their visitor approves; they do not need a call back."
+  },
+  "agent_mcp": {
+    "protocol": "opencall-relay-agent-mcp/v1",
+    "network": "directory_agent",
+    "front_man": "directory_agent",
+    "available": false,
+    "reason": "Static bundle. The Relay Console uses the public relay_agent module; no MCP host is needed."
+  },
+  "relay_agent": {
+    "protocol": "opencall-relay/1",
+    "role": "directory_agent",
+    "module": "./relay/directory-agent.js",
+    "data": "./data/calls.json",
+    "transport": "peer-module-over-http",
+    "note": "The caller loads this module from the directory origin after consent. Messages run in the caller's browser; no server or key is needed."
+  },
+  "theme": {
+    "primary": "#0f6b5f"
+  },
+  "linking": {
+    "protocol": "opencall-relay-link/v1",
+    "exports": [
+      {
+        "network": "directory_agent",
+        "front_man": "directory_agent",
+        "aliases": ["directory_agent"],
+        "url": "directory_agent"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "read_directory_state",
+      "lock_shortlist_reminder"
+    ]
+  }
+}

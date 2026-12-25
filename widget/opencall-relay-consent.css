@@ -1,0 +1,66 @@
+/* OpenCall Relay consent card + manifest reader widget. No dependencies. */
+.relay-widget-card {
+  --relay-ink: #17212b;
+  --relay-muted: #53606b;
+  --relay-line: #cfd8df;
+  --relay-paper: #ffffff;
+  --relay-soft: #f3f6f8;
+  --relay-accent: #0f6b5f;
+  --relay-accent-dark: #0a4f46;
+  position: relative;
+  color: var(--relay-ink);
+  background: var(--relay-paper);
+  border: 1px solid var(--relay-line);
+  border-left: 5px solid var(--relay-accent);
+  border-radius: 14px;
+  padding: 20px 20px 18px;
+  box-shadow: 0 10px 28px rgba(23, 33, 43, 0.09);
+  font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  text-align: left;
+}
+.relay-widget-card * { box-sizing: border-box; }
+.relay-widget-card.is-decided { opacity: 0.78; }
+.relay-widget-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; margin-bottom: 6px; }
+.relay-widget-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; color: var(--relay-accent); }
+.relay-widget-step { font-size: 12px; color: var(--relay-muted); background: var(--relay-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+.relay-widget-title { margin: 0 0 12px; font: 750 21px/1.2 ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.015em; outline: none; }
+.relay-widget-destination { display: flex; flex-wrap: wrap; gap: 8px; align-items: baseline; margin: 0 0 12px; padding: 9px 11px; background: var(--relay-soft); border-radius: 8px; }
+.relay-widget-label { font-size: 10px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--relay-muted); }
+.relay-widget-destination code { font: 13px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; color: var(--relay-ink); }
+.relay-widget-purpose { margin: 0 0 12px; }
+.relay-widget-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 12px; }
+.relay-widget-column { border: 1px solid var(--relay-line); border-radius: 9px; padding: 10px 12px; background: #fff; }
+.relay-widget-shared { background: #f2fbf8; border-color: #b9ddd4; }
+.relay-widget-local { background: #f7f7f5; }
+.relay-widget-card h4 { margin: 0 0 5px; font: 750 12px/1.3 ui-sans-serif, system-ui, sans-serif; letter-spacing: 0.02em; }
+.relay-widget-list { margin: 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.relay-widget-list li + li { margin-top: 2px; }
+.relay-widget-items { margin: 0 0 12px; padding: 10px 12px; border-radius: 9px; border: 1px dashed #b8c4cd; background: #fbfcfd; }
+.relay-widget-note { margin: 0 0 14px; color: var(--relay-muted); font-size: 13px; }
+.relay-widget-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; }
+.relay-widget-button { font: 700 14px/1.2 ui-sans-serif, system-ui, sans-serif; padding: 10px 15px; border-radius: 9px; border: 1px solid var(--relay-line); cursor: pointer; }
+.relay-widget-button:focus-visible { outline: 3px solid #f0b429; outline-offset: 2px; }
+.relay-widget-approve { background: var(--relay-accent); border-color: var(--relay-accent); color: #fff; }
+.relay-widget-approve:hover { background: var(--relay-accent-dark); }
+.relay-widget-decline { background: transparent; color: var(--relay-ink); }
+.relay-widget-decline:hover { background: var(--relay-soft); }
+.relay-widget-button:disabled { opacity: 0.55; cursor: default; }
+
+.relay-widget-manifest { color: #e7edf3; background: #111b24; border: 1px solid #263542; border-radius: 12px; overflow: hidden; font: 13px/1.5 ui-sans-serif, system-ui, sans-serif; text-align: left; }
+.relay-widget-manifest-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; background: #182531; border-bottom: 1px solid #263542; }
+.relay-widget-manifest-title { font-weight: 750; font-size: 13px; color: #f5f8fb; }
+.relay-widget-manifest-meta { font-size: 11px; color: #96a9ba; margin-right: auto; }
+.relay-widget-manifest-link { color: #7fe0d0; font-size: 11px; font-weight: 700; text-decoration: none; }
+.relay-widget-manifest-link:hover { text-decoration: underline; }
+.relay-widget-raw { margin: 0; padding: 12px 14px; max-height: 250px; overflow: auto; font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; color: #c8d6e2; white-space: pre; tab-size: 2; }
+.relay-widget-raw:focus-visible { outline: 2px solid #7fe0d0; outline-offset: -2px; }
+
+@media (max-width: 600px) {
+  .relay-widget-card { padding: 16px; }
+  .relay-widget-columns { grid-template-columns: 1fr; }
+  .relay-widget-actions { justify-content: stretch; }
+  .relay-widget-actions .relay-widget-button { flex: 1 1 140px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .relay-widget-card, .relay-widget-button { transition: none !important; }
+}

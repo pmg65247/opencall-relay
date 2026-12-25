@@ -1,0 +1,17 @@
+{
+  "protocol": "opencall-relay-link/v1",
+  "exports": [
+    {
+      "network": "directory_agent",
+      "front_man": "directory_agent",
+      "aliases": [
+        "directory_agent"
+      ],
+      "url": "directory_agent"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
