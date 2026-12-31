@@ -2,7 +2,7 @@
   "name": "opencall-relay",
   "version": "1.0.0",
   "private": true,
-  "description": "OpenCall Relay: two static agentic websites where a student portfolio agent and an open-call directory agent find and negotiate fits, with consent before contact.",
+  "description": "OpenCall Relay: any static website can be a callable agent. Two static sites on separate origins negotiate in the browser, after a plain consent gate.",
   "type": "module",
   "license": "MIT",
   "engines": {

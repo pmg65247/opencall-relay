@@ -76,7 +76,7 @@ Shows a raw public file with a small header.
 ## Use it safely
 
 - Treat the card as an interface helper, not a security boundary. A hostile page can change its own code. The trust comes from the code you ship and the browser origin rules.
-- Fetch public files only after **Approve**. Use `credentials: "omit"` and `mode: "cors"` when the other site is on another origin.
+- Fetch public files only after **Approve**. Use `mode: "cors"` and `credentials: "same-origin"` when the other site is on another origin. `same-origin` sends no cookies to a different origin.
 - Keep API keys out of any card, manifest, log or message. The BYOK model key belongs only in the model settings of the official runtime.
 - List the fields that leave the page in `sharedFields`. If you add a field to the payload, add it to the card too.
 - Test with keyboard only, a narrow phone screen, and the browser console open.
