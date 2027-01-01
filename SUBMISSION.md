@@ -15,7 +15,7 @@
 
 ### Elevator pitch (short tagline)
 
-Any static website can be a callable agent. It publishes its agent code and data over HTTP. Another site's agent loads them in the visitor's browser, negotiates with it, and stops at a plain consent gate before any data leaves or any output is built. No server, no API key, no account.
+I am a UNC first-year student, and my site's agent asks a directory site's agent which real open calls fit me. It shares only ten chosen fields and stops at a plain consent gate before any data leaves or any output is built. Any static website can be that callable agent: it publishes its agent code and data over HTTP. No server, no API key, no account.
 
 ### Links
 
@@ -39,13 +39,15 @@ HTML5, CSS, vanilla JavaScript (ES modules), Node.js, Node test runner, Playwrig
 
 ### Inspiration
 
-Every agent demo I saw needed a server, an API key, or both. Static websites already publish open files that anyone can read over HTTP. So I asked a sharper question: can a static website publish its agent the same way, and can two independent sites hold a real agent-to-agent negotiation in the visitor's browser?
+I am Pushpit, a first-year student at UNC, and I want to enter the Cognizant Open Agentic Web Challenge. It closes January 11, 2027 at 8:00 am PT, and it is one of ten real open calls in this directory. Each call has its own deadline, team limit, travel rule and tool ask. I did not want to repeat my details site after site before I knew whether a call fit.
 
-The challenge's two-origin requirement made that question concrete. It forced the agent files, transport, consent and failure handling to be real, not a single-site mock.
+I also did not want to build another chat box that only answers one visitor. The obvious way to use an open agentic website is to add an assistant to one site. I flipped it: my student site's agent calls a directory site's agent, and the directory publishes its agent as static files that any other site can load. That made the question concrete: can two independent static sites hold a real agent-to-agent negotiation in the browser, with my consent first?
 
 ### What it does
 
-**OpenCall Relay** is an open protocol (`opencall-relay/1`, in [SPEC.md](https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md)) plus two static sites that implement it on separate origins:
+**OpenCall Relay starts with one real user and one real call: me and the Cognizant Open Agentic Web Challenge.** On my student site I open the Relay Console. I am an 18+ UNC first-year; the card carries only the facts a match needs: age band, student status, US/NC, work modes, themes, team size, focus hours and stack. I click **Start lookup**. A consent card names the directory origin and the ten fields that will leave. I approve. The directory agent checks the ten calls and returns five eligible ones; the top three are the Cognizant Open Agentic Web Challenge (97), Hack-Nation Global AI (97) and SyntaxHacks (90). I pick up to three; a second card comes before the pitch pack, and the pack stays local. Nothing is emailed, posted, submitted or sent to an organizer.
+
+Under the hood, **OpenCall Relay** is an open protocol (`opencall-relay/1`, in [SPEC.md](https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md)) plus two static sites that implement it on separate origins:
 
 - **Site A — student portfolio agent (caller).** It holds a demo student card: 18+, UNC first-year, US/NC, online or travel with support, AI agents / voice / developer tools / science, a small team, 15 focus hours per week, JavaScript / Python / GitHub Pages. Hard limits stay on the student side. The card that can leave has exactly 10 fields and never includes name, school, email, GitHub handle or keys.
 - **Site B — OpenCall Directory (publisher).** A public directory of ten real open calls, each with deadline, prize, eligibility, format, travel support, themes, required tools, submission asks, official links and a confidence note. It publishes its agent manifest, resolved network file, agent module and `data/calls.json` over HTTP.
@@ -65,6 +67,7 @@ The agent manifest, resolved network file, browser runtime, peer-loading model a
 
 What I added on top:
 
+- **The flip: a site that is called, not a chat box that answers.** The official spec already supports linked peer sites. This entry makes that link the product. The directory publishes its agent as static files; the student site's agent loads and calls it. The main flow has no chat and no model key. The directory site receives no card and no message; its module runs in the caller's browser.
 - **A small application protocol.** `opencall-relay/1` defines a same-origin relay file contract (`relay_agent` block, module, data), three message pairs (`hello`, `search`, `negotiate`), a fixed 10-field card that both sides filter, deterministic scoring and conflict rules, and logging.
 - **Two real static sites that run it end to end.** The caller fetches the callee's agent code from the callee's origin after consent, then runs the negotiation in the browser. No server process, no POST.
 - **Two consent gates in the flow.** One before any fetch, one before any output. Automated browser checks assert that declining the first gate produces no cross-site request.

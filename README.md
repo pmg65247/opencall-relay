@@ -308,7 +308,7 @@ Site A imports the same two files. Other teams can copy the files into any stati
 
 ## Demo video
 
-The ready-to-record script is [demo/script.md](demo/script.md). It is designed for **86 seconds**, under both the 2-minute Devpost limit and the 90-second project brief. It shows the directory, the student card, consent card 1, the live cross-origin reads and log, matches and conflicts, consent card 2, the pitch pack, offline-directory error handling, and the optional BYOK assistant.
+The ready-to-record script is [demo/script.md](demo/script.md). It is designed for **86 seconds**, under both the 2-minute Devpost limit and the 90-second project brief. It opens with Pushpit as the real student user and the real Cognizant Open Agentic Web Challenge listing. Then it shows the student card, consent card 1, the live cross-origin reads and log, the flip (a site that is called, not a chat box), matches and conflicts, consent card 2, the pitch pack, and offline-directory error handling. Pushpit must use his own words and must not add invented users or quotes.
 
 Pushpit must record it in his own voice, upload it to YouTube as **Public**, and put the link in [SUBMISSION.md](SUBMISSION.md) and on Devpost.
 
