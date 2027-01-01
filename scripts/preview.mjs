@@ -5,10 +5,10 @@
  * The normal two-origin demo uses `npm run serve` (ports 8080 and 8081).
  * The chat preview panel exposes only port 3002, so this server serves:
  *   /            Site A (student), with a preview-only config.js
- *   /directory/  Site B (directory)
+ *   /peer/       Site B (sample peer)
  *
  * In this preview only, Site A and Site B share the preview host, so the
- * lookup is not a cross-origin test. Use `npm run serve` for the real split.
+ * ask is not a cross-origin test. Use `npm run serve` for the real split.
  */
 import http from "node:http";
 import https from "node:https";
@@ -32,10 +32,10 @@ const MIME = {
   ".md": "text/markdown; charset=utf-8",
   ".txt": "text/plain; charset=utf-8",
 };
-const PREVIEW_CONFIG = `// Preview-only config. Site B is mounted under /directory/ on this port.
+const PREVIEW_CONFIG = `// Preview-only config. Site B is mounted under /peer/ on this port.
 window.OPENCALL_CONFIG = Object.freeze({
-  directoryUrl: window.location.origin + "/directory/",
-  directoryNetwork: "directory_agent",
+  peerUrl: window.location.origin + "/peer/",
+  peerNetwork: "peer_agent",
 });
 `;
 
@@ -116,9 +116,14 @@ function handle(req, res) {
     send(req, res, 200, "text/javascript; charset=utf-8", PREVIEW_CONFIG);
     return;
   }
-  if (pathname === "/directory") {
-    res.writeHead(301, { ...headersFor("text/plain; charset=utf-8"), Location: "/directory/" });
+  if (pathname === "/peer" || pathname === "/directory") {
+    const target = pathname === "/peer" ? "/peer/" : "/directory/";
+    res.writeHead(301, { ...headersFor("text/plain; charset=utf-8"), Location: target });
     res.end();
+    return;
+  }
+  if (pathname.startsWith("/peer/")) {
+    serveFile(req, res, SITE_B, pathname.slice("/peer".length));
     return;
   }
   if (pathname.startsWith("/directory/")) {
@@ -136,5 +141,5 @@ const server = tlsCert && tlsKey
 
 server.listen(PORT, HOST, () => {
   const scheme = tlsCert && tlsKey ? "https" : "http";
-  console.log(`OpenCall Relay preview on ${scheme}://${HOST}:${PORT}/ (Site B at /directory/)`);
+  console.log(`OpenCall Relay preview on ${scheme}://${HOST}:${PORT}/ (Site B at /peer/)`);
 });

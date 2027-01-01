@@ -1,186 +1,224 @@
-# OpenCall Relay protocol — `opencall-relay/1`
+# Team Pact protocol — `teampact/1`
 
-**Status:** v1, reference implementation. Written December 31, 2026.
-**Author:** Pushpit Maggo. **License:** MIT.
-**Reference implementation:** this repository (Site A and Site B). No independent implementation exists yet.
+OpenCall Relay is a working implementation of `teampact/1`: two static student pages, on separate origins, compare a small work card and negotiate a team pact draft before any name or contact detail is shared.
 
-## 1. The claim this spec makes
+This document is the public specification. It describes what the code does today and where the honest limits are.
 
-**Any static website can be a callable agent.** It publishes its agent code and public data over HTTP. Another site loads them in the visitor's browser, holds a real agent-to-agent negotiation with them, and stops at a plain consent gate before any data leaves or any output is built. No server process, no API key, no account.
+## 1. Goal
 
-The rest of this file defines the smallest contract that makes that claim true, and states what it does not cover.
+Finding a teammate for a student competition often starts with a public post and a private message. That shares contact details before either side knows if the match makes sense.
 
-## 2. What is new here
+`teampact/1` moves the first conversation to two pages that each publish their own agent:
 
-The agent manifest, resolved network file, browser runtime and peer-loading model come from the Open Agentic Web MVP spec (`cognizant-ai-labs/agentic-web`). This document does not replace or extend that discovery layer. It sits on top of peer loading.
+1. Site A holds one student's work card and local limits.
+2. Site B publishes a peer card and a deterministic peer agent.
+3. The two agents compare fit, agree a counter-offer, and draft a pact.
+4. Contact details stay on each page. No organizer, platform or peer owner is contacted.
 
-What this spec adds:
+The first target call is the real **Cognizant Open Agentic Web Challenge** (deadline Jan 11, 2027, 8:00 am PT).
 
-1. **A relay file contract.** A manifest may carry a `relay_agent` block that declares a same-origin agent module and a same-origin data file. A caller can check the declaration and load both over HTTP.
-2. **A three-message negotiation.** `hello → ready`, `search → matches`, `negotiate → plan`. The reply carries a fit score, plain reasons, conflict codes and a short pitch outline, not just raw data.
-3. **A fixed leave-the-page card.** The caller can send only 10 named fields. Both sides filter to that allowlist; extra fields are dropped and never echoed.
-4. **Two consent gates in the caller.** Gate 1 comes before any HTTP contact. Gate 2 comes before any output is built. Decline at gate 1 means zero requests.
-5. **A readable trace.** Every HTTP read and every message is shown with the direction (`A → B`, `B → A`) or the label `this browser`.
-6. **A deterministic reference agent.** The directory agent uses rules, not a model, so the whole negotiation runs with no key, in tests and in the browser.
+## 2. Roles and origins
 
-Not claimed: this is not a standards-body specification, has no independent adopters, and is not a security boundary. Section 10 states the limits.
-
-## 3. Roles and scope
-
-| Role | Agent name | Owns |
+| Role | Constant | Who runs it |
 | --- | --- | --- |
-| Caller | `student_portfolio_agent` | The visitor's card, the consent gates, the HTTP reads, the log, the local output |
-| Publisher | `directory_agent` | The public manifest, network file, agent module and data file |
+| Student page | `student_pact_agent` | Site A, in the visitor's browser |
+| Peer page | `peer_pact_agent` | Module fetched from Site B, executed in the caller's browser after consent |
 
-v1 fixes these two role names and the open-call message set. The envelope and file contract are written so other pairs of roles can reuse them, but no other pair is implemented or tested. A publisher is any static host that serves the files in section 4. A caller is any page that runs the sequence in section 5.
+Site A is the caller. Site B is the publisher. A production cross-origin setup needs two origins; GitHub Pages project URLs share the same host (`pmg65247.github.io`), so the honest production description is **cross-path**, while local checks use `127.0.0.1:8080` and `localhost:8081` for a true cross-origin split. A custom domain or different host for Site B would give a full cross-origin production split without any code change.
 
-## 4. Publisher contract
+## 3. Public files
 
-All paths are relative to the publisher's base URL. All four resources must return HTTP 200 with CORS enabled (`Access-Control-Allow-Origin`). The host must be HTTPS, except on loopback (`localhost`, `127.0.0.1`, `[::1]`) for local tests.
-
-### 4.1 Required files
+### Site A (student page)
 
 | File | Purpose |
 | --- | --- |
-| `agent-manifest.json` | Standard manifest, plus the `relay_agent` block below |
-| Resolved network file named by `networks[0].hocon` (for example `directory_agent.network.json`) | Standard resolved network; must define the front agent `networks[0].front_man` |
-| Agent module named by `relay_agent.module` (for example `relay/directory-agent.js`) | ES module that exports `createDirectoryAgent` |
-| Data file named by `relay_agent.data` (for example `data/calls.json`) | JSON document the agent fetches on first use |
+| `agent-manifest.json` | Official Open Agentic Web manifest. Declares network `student_agent`, party role `student_pact_agent`, relay module path, optional actions. |
+| `student_agent.network.json` | Resolved network built by the official builder from `student_agent.hocon`. |
+| `site-actions.js` | Optional BYOK assistant tools: `read_student_state`, `lock_team_pact`. Local storage only. |
+| `relay/student-agent.js` | Card builder, local constraints, HTTP fetcher, peer manifest reader, Team Pact message helpers. |
 
-### 4.2 `relay_agent` block
+### Site B (peer page)
+
+| File | Purpose |
+| --- | --- |
+| `agent-manifest.json` | Official manifest. Declares network `peer_agent`, party role `peer_pact_agent`, module and data paths. |
+| `peer_agent.network.json` | Resolved network built from `peer_agent.hocon`. |
+| `site-actions.js` | Optional BYOK assistant tools: `read_peer_state`, `lock_peer_note`. Local storage only. |
+| `relay/peer-agent.js` | Deterministic peer agent. No imports, no DOM, no key. |
+| `data/peer.json` | Sample peer card, standing rules, labels and one real target call. |
+
+The manifest block used by the relay is:
 
 ```json
 "relay_agent": {
-  "protocol": "opencall-relay/1",
-  "role": "directory_agent",
-  "module": "./relay/directory-agent.js",
-  "data": "./data/calls.json",
+  "protocol": "teampact/1",
+  "role": "peer_pact_agent",
+  "module": "./relay/peer-agent.js",
+  "data": "./data/peer.json",
   "transport": "peer-module-over-http"
 }
 ```
 
-`protocol`, `role`, `module` and `data` are required. `module` and `data` must resolve to the publisher's own origin. A caller must reject a manifest with a missing block, a different protocol or a cross-origin path.
+Site A requires `protocol === "teampact/1"` and that all declared relay paths stay on the peer page's own origin. A manifest from another origin cannot point the module or data at a third origin.
 
-### 4.3 Module contract
+## 4. Message envelope
 
-The module must have no imports and no DOM access, and must export one function:
-
-```js
-export function createDirectoryAgent({ dataUrl, fetchImpl = fetch, manifest, onEvent } = {})
-```
-
-It returns an object with `agent` (`"directory_agent"`), `protocol`, `manifest`, `load()`, `receive(message)` (async) and `info()`. The module fetches `dataUrl` itself on first use and passes each HTTP read to `onEvent`.
-
-### 4.4 Data document
-
-`data/calls.json` uses schema `opencall-directory/1`: `checked_on` (YYYY-MM-DD), `theme_labels` (id → display name) and `calls` (non-empty array). Every call needs `id`, `name`, `organizer`, `summary`, `url`, `rules_url`, `deadline` (ISO 8601 with offset), `deadline_label`, `prize`, `prize_is_cash`, `cash_prize_usd`, `prize_detail`, `format`, `format_note`, `travel_support`, `travel_note`, `tools_required`, `tools_note`, `themes`, `eligibility` (`min_age`, `students_only`, `region_scope`, `team_max`, optional `note`), `effort_hours`, `effort`, `submission`, `pitch_outline` (exactly 3 steps), `apply_checklist`, `confidence` (`high` or `medium`), `verified_on`, `notes`.
-
-## 5. Caller contract
-
-The caller runs these steps in this order. Each numbered step is a requirement for a conforming caller.
-
-1. **Build the card locally** from the visitor's choices. Keep hard limits on the caller side.
-2. **Show consent gate 1 before any network request.** The card names the destination origin, lists every field that will be shared and what stays local, and has explicit Approve and Decline buttons. Focus starts on the heading, not on Approve.
-3. **On Decline, stop.** Make zero HTTP requests. Log the choice. Show no results.
-4. **On Approve, fetch the publisher in this order:**
-   - `GET {base}/agent-manifest.json`
-   - `GET {base}/{networks[0].hocon}`
-   - `import({base}/{relay_agent.module})` and call `createDirectoryAgent({ dataUrl: {base}/{relay_agent.data}, manifest, onEvent })`
-   - `GET {base}/{relay_agent.data}` (done by the module on first message)
-
-   Use `mode: "cors"`, `credentials: "same-origin"` and `cache: "no-store"`. `same-origin` sends no cookies to a different origin. Every read is logged with `start` and `done` or `error`.
-5. **Validate before use.** Parse the manifest and network as JSON. Require `networks[0]` to have `name`, `front_man` and `hocon`. Require `relay_agent.protocol` to be `opencall-relay/1` and `module`, `data` and the network path to be on the publisher's origin. Require the network to define `front_man`.
-6. **Send the three messages** in section 6. Check every reply's `protocol`, `from` and `type`.
-7. **Show the result and the trace.** Show matches, reasons, conflicts and excluded calls. Show the raw public manifests and the live log.
-8. **Show consent gate 2 before building any output.** Name what will be built and where it will stay. On Decline, build nothing and send nothing.
-9. **Build the output locally.** The caller must not send the pack, the card after the search, or any chat text to the publisher. The only requests allowed in v1 are the GETs in step 4.
-10. **On any failure, show a plain error and no fake matches.** This covers offline hosts, HTTP errors, bad JSON, missing fields, wrong origin, missing module export and protocol errors.
-
-The consent card is an interface control, not a security control. See section 10.
-
-## 6. Messages
-
-Every request carries:
+Every message is a JSON object:
 
 ```json
 {
-  "protocol": "opencall-relay/1",
-  "from": "student_portfolio_agent",
-  "to": "directory_agent",
-  "request_id": "search-m9x2k1-a7f3q1",
-  "type": "search"
+  "protocol": "teampact/1",
+  "from": "student_pact_agent",
+  "to": "peer_pact_agent",
+  "request_id": "offer-…",
+  "type": "offer"
 }
 ```
 
-Every reply carries `protocol`, `from: "directory_agent"`, `to: "student_portfolio_agent"`, `in_reply_to` (the request id or `null`), `type`, and the payload fields below.
+The peer agent rejects a message with a wrong protocol, sender, recipient or unknown type. Replies carry `in_reply_to` set to the request's `request_id`.
 
-| Request `type` | Payload | Reply `type` | Reply payload |
-| --- | --- | --- | --- |
-| `hello` | none | `ready` | `agent`, `display_name`, `capabilities` (`["hello", "search", "negotiate"]`), `calls_loaded`, `checked_on`, `card_fields_read`, `disclosure` |
-| `search` | `card`, optional `planning_date`, optional `limit` (1–10, default 5) | `matches` | `planning_date`, `total_calls`, `matches`, `also_eligible`, `excluded`, `card_fields_read`, `method` |
-| `negotiate` | `card`, `shortlist` (1–3 call ids), optional `planning_date` | `plan` | `planning_date`, `shortlist` (each with `call_id`, `name`, `deadline_label`, `url`, `fit_score`, `status`, `pitch_outline`, `conflicts`, `checks`), `note` |
+| Caller sends | Peer replies | Purpose |
+| --- | --- | --- |
+| `hello` | `ready` | Introduce the peer, target call, allowed card fields and sample label. |
+| `offer` + `planning_date` + `card` | `counter` | Sanitize the card, apply hard limits, score fit, list conflicts, return a counter-offer. |
+| `commit` + `planning_date` + `card` | `pact` | Re-check and return the local draft pact document. |
 
-Rules:
+Messages run inside the caller's browser after the peer module is imported over HTTP. There is no server-side POST and no API key. The UI and `SPEC.md` say this plainly.
 
-- `planning_date` uses `YYYY-MM-DD` and defaults to the data file's `checked_on`.
-- `limit` is clamped to 1–10; `matches` holds the top `limit`, `also_eligible` holds the rest, `excluded` holds calls that failed eligibility or whose deadline passed.
-- `negotiate` rejects an empty shortlist, more than 3 ids, an unknown id, or an ineligible call.
-- v1 has no error reply type. In v1 the publisher module runs in the caller's browser, so protocol errors reject the call and the caller shows a plain error.
+## 5. The 10-field work card
 
-## 7. The card (exactly 10 fields)
+Only these fields may leave Site A:
 
 | Field | Type | Values and bounds |
 | --- | --- | --- |
-| `age_band` | string | e.g. `"18-19"`; first number is used for minimum-age checks; cut to 12 chars |
-| `is_adult` | boolean | must be `true` for an 18+ call |
-| `is_student` | boolean | must be `true` for a students-only call |
-| `region` | string | e.g. `"US-NC"`; cut to 16 chars |
-| `work_modes` | string array | `online`, `hybrid`, `in-person`; unknown values dropped |
-| `travel` | string | `none` or `with_support`; anything else becomes `none` |
-| `themes` | string array | known theme ids; deduplicated; at most 8 |
-| `team_size` | integer | 1–8; default 1 |
-| `weekly_hours` | integer | 1–60; default 5 |
-| `stack` | string array | lowercased, trimmed, non-empty; deduplicated; at most 12 |
+| `is_adult` | boolean | `true` or `false` |
+| `is_student` | boolean | `true` or `false` |
+| `region` | string | Up to 16 characters. Demo: `US-NC`. |
+| `work_modes` | array | Subset of `online`, `hybrid`, `in-person` |
+| `themes` | array | Subset of `ai-agents`, `web`, `voice`, `dev-tools`, `science`, `social-good`, `open-source` |
+| `brings` | array | Subset of the skill list |
+| `needs` | array | Subset of the skill list |
+| `role` | string | `builder`, `designer`, `researcher`, `presenter`, `data`, `generalist` |
+| `weekly_hours` | integer | 1 to 40 |
+| `team_size` | integer | 2 to 6 |
 
-Unknown fields are dropped at both ends. A card carrying `name`, `email`, `school`, `github` or `api_key` must produce the same reply as a clean card, and those values must never appear in a reply, log or output. Callers must never put a model key on the card.
+Skill list: `javascript`, `python`, `github-pages`, `agents`, `design`, `research`, `video`, `writing`, `data`, `voice`, `web`, `presentation`.
 
-## 8. Reference matching rules
+Site A's `buildStudentCard` emits exactly these keys. Site B's `sanitizeCard` keeps exactly these keys, drops unknown keys, clamps values, removes duplicates and ignores invalid entries. Private fields are never in the card:
 
-These rules are part of v1 so two implementations can give the same score.
+`name`, `school`, `email`, GitHub handle, Discord or other contact handle, API keys, private notes.
 
-1. **Hard eligibility first.** Reject with `age` when the call's `min_age` is 18 or more and `is_adult` is not `true`, or when the age band's first number is below `min_age`. Reject with `student_only` when `students_only` is `true` and `is_student` is not `true`. Reject with `region` unless `region_scope` says global (`any country`, `global` or `anyone`), or it is a US scope (starts with `us` or includes `united states`) and the card's region starts with `US`. Other scopes are rejected. Reject with `deadline_passed` when the deadline is at or before the end of the planning date in UTC.
-2. **Score:**
+A test sends canary values in those private fields and confirms they never appear in a counter or pact reply.
 
+## 6. Hard limits
+
+The peer applies these before scoring. A failure returns `status: "no_pact"` with `eligible: false`, `fit_score: 0`, `counter: null`, and an `excluded_code`:
+
+| Code | Rule |
+| --- | --- |
+| `adult` | `is_adult` must be true. Both people must be 18 or older. |
+| `student_only` | If the peer sets `students_only`, `is_student` must be true. |
+| `mode_mismatch` | The card must share at least one accepted work mode with the peer. |
+| `deadline_passed` | The planning date must be before the target call deadline. |
+
+## 7. Scoring
+
+Scores run from 0 to 100. The default card scores **90/100** on the sample peer for a planning date before Jan 5, 2027.
+
+| Part | Points | Rule |
+| --- | --- | --- |
+| Base | 30 | Always present for an eligible card. |
+| Shared themes | 0–15 | 15 for two or more shared themes; 12 for one; 0 for none. |
+| Two-way complement | 0–30 | Up to 15 for skills the student brings that the peer needs, plus up to 15 for skills the peer brings that the student needs. Two or more matches in one direction = 15; one match = 10; none = 0 and a `skill_gap` conflict. |
+| Weekly hours | 0–12 | 12 when the student meets the peer's `min_hours`; otherwise 4 and an `hours_gap` conflict. |
+| Role | 0–8 | 8 when the student's role is in the peer's `roles_wanted`; 5 for a different non-overlapping role; 2 and a `role_overlap` conflict when both cards name the same role and it is not wanted. |
+| Team size | 0–5 | 5 when the requested size is within the peer's `team_max`; otherwise 0 and a `team_size` conflict. |
+| Conflict penalty | −5 each | Every conflict subtracts 5 points. The result is clamped to 0–100. |
+
+Conflict codes: `skill_gap`, `hours_gap`, `role_overlap`, `team_size`, `too_close`. `too_close` is added when fewer than 5 days remain before the deadline (planning end date to deadline, rounded up). It is a warning, not a refusal.
+
+With the default card (team size 4) and the sample peer limit of 3:
+
+- theme fit = 15
+- complement = 30
+- hours = 12
+- role = 8
+- team size = 0
+- conflict = `team_size`, −5
+- total = **90/100**, `status: "needs_check"`
+
+The counter-offer lowers the proposed size to `min(card.team_size, peer.team_max)`. It fills roles as `you`, `peer`, then `teammate 3` (and `teammate 4` if needed) with role `TBD`. A team of 3 on the same card scores **100/100** and has no conflicts.
+
+## 8. Counter-offer and pact
+
+A `counter` reply carries:
+
+```json
+{
+  "type": "counter",
+  "planning_date": "2027-01-01",
+  "peer_label": "sample_peer",
+  "status": "needs_check",
+  "eligible": true,
+  "fit_score": 90,
+  "days_left": 10,
+  "reasons": ["…"],
+  "conflicts": [{"code": "team_size", "message": "…"}],
+  "excluded_code": null,
+  "excluded_reason": null,
+  "counter": {
+    "proposed_team_size": 3,
+    "roles": [{"who": "you", "role": "builder"}],
+    "hours": {"you": 15, "peer": 10, "total": 25},
+    "milestones": [{"due_date": "2027-01-05", "title": "…", "detail": "…"}],
+    "note": "Counter-offer only. Both people still confirm before any contact details are shared."
+  }
+}
 ```
-fit = clamp(0, 100,
-   50
- + theme fit       0–18   (2+ preferred themes: 18, 1 theme: 15, open "any" theme: 8)
- + format fit      0–8    (online/hybrid: 8, in person with travel support: 6)
- + team fit        0–6    (within team_max or no limit: 6, over the limit: 0)
- + tool fit        0–8    (no required tool or stack overlap: 8, missing required tool: 2)
- + time fit        0–10   (enough focus hours before the deadline: 6, plus 4 for 14+ days of runway)
- - 5 per conflict
-)
+
+Draft milestones are dated from the planning date toward the deadline: 35%, 65% and 93% of the remaining runway, with at least one day between the planning date and the first date. Titles are fixed: lock the demo scope, working two-site demo, record and submit early.
+
+A `pact` reply wraps the same facts plus a `pact_id` (`PACT-YYYYMMDD`), official call links, clauses, and the local-storage note. Site A builds the Markdown locally from the reply. The file is never uploaded.
+
+## 9. Consent gates
+
+Two consent cards gate every ask. The card is rendered by the reusable `widget/opencall-relay-consent.js`.
+
+1. **Before any request.** The first card names the peer origin, explains the ask, lists all 10 shared fields, and lists the private fields that stay local. Declining makes **zero** HTTP requests. Accepting is required before `readPublishedPeer` runs.
+2. **Before the pact draft.** The second card names the peer origin, explains that one `commit` message is sent and the draft is written locally, lists the draft contents, and repeats what stays private. Declining sends no commit and builds no draft.
+
+The consent card is a visit-level gate, not a security boundary. The real boundary is the code each site ships and the browser origin rules.
+
+## 10. Privacy and trust limits
+
+- No cookies or credentials go to another origin. `fetchPublic` uses `mode: "cors"`, `credentials: "same-origin"`, `cache: "no-store"`.
+- The peer agent does not echo the card. It returns only score, reasons, conflicts, counter-offer and the fixed pact fields.
+- No chat message, private note, API key or contact handle is in the card.
+- The BYOK assistant on each page is separate from the Relay Console. It can only read local page facts and lock a local draft/note after confirmation. It does not contact the other site.
+- **Honest limit:** Site B is a labeled sample peer page, not a real student. Its agent applies standing rules published by the page owner. It cannot confirm for a human, book a meeting, or share contact details. A real teammate page must be swapped in and that person must confirm on their own page before contact details are shared.
+- Pushpit Maggo is the only real user in this demo. No other person, quote, team or result is invented.
+- No email, post, submission, payment or booking action exists.
+
+## 11. Target call facts
+
+| Fact | Value |
+| --- | --- |
+| Call | Cognizant Open Agentic Web Challenge |
+| Organizer | Cognizant AI Lab |
+| Deadline | Jan 11, 2027, 8:00 am PT (`2027-01-11T08:00:00-08:00`) |
+| Official page | https://cognizant-agenticweb.devpost.com/ |
+| Rules | https://cognizant-agenticweb.devpost.com/rules |
+| Checked | December 25, 2026 |
+| Confidence | High |
+
+Submission asks, as checked on the official page: a public URL of a conforming agentic site (manifest, browser runtime, interface, optional BYOK box), a text description and screenshots, a public YouTube demo under 2 minutes with the entrant explaining the work, and optional links to tools or services shared with the community. Confirm every fact on the official page before submitting.
+
+## 12. Conformance and tests
+
+Both sites publish the official Open Agentic Web files: manifest, resolved network, assistant runtime, optional BYOK settings, discovery files and action bridge. The official checker can be run with:
+
+```bash
+npm run conformance
 ```
 
-3. **Conflicts** are `travel`, `team_size`, `tool_requirement`, `not_enough_time` and `too_close` (fewer than 7 days left). A conflict lowers the score; it does not hide an eligible call. A call with no conflict has status `eligible`; one with a conflict has status `needs_check`.
-4. **Sort** eligible calls by score (high to low), then by deadline (early to late).
-5. **Label estimates.** `effort_hours` is an app estimate and must be labeled as an estimate in data and UI. `verified_on` and `confidence` are required on every listing. The caller must tell the visitor to confirm every fact on the official page.
-
-## 9. Logging
-
-The caller logs each event with `kind: "http"`, `method: "GET"`, `url`, `label`, `phase` (`start`, `done` or `error`) and, on completion, `status`, `bytes` and `ms`. Message events use direction labels. Local work uses `this browser`. The log must not show the API key or any field outside the card.
-
-## 10. Security and honest limits
-
-- **The publisher's module runs with the caller page's privileges.** Any code a caller imports can read that page's DOM and storage. The origin check in section 5 stops a manifest from pointing at a third origin, but it does not sandbox the module. Load only publishers you trust, or place the module in a sandboxed iframe or worker first. v1 does not do that.
-- **Consent is UI, not enforcement.** A hostile page can change its own code. The browser's origin rules and the code the visitor runs are the actual boundary.
-- **The publisher does not receive a POST.** The publisher logs no card and no message. Its module and data are read-only public files.
-- **The data is a dated snapshot.** Listings can change. The reference data was checked on December 25, 2026 and is not affiliated with any organizer.
-- **v1 has no authentication, payment, rate limit, error reply type or streaming.** It is GET-only.
-
-## 11. Conformance and versioning
-
-A caller or publisher conforms to `opencall-relay/1` if it meets sections 4–9. The reference test suite is the Node test suite in `tests/` and the browser walkthrough in `scripts/screenshots.mjs`; run `npm run check:local` for the fast check. These tests cover the reference implementation only. There is no separate conformance harness for third-party implementations yet.
-
-Protocol changes use a new version string. Message types, card fields and score weights must not change within `opencall-relay/1`.
+It needs the official repo at `reference/agentic-web` and a Chromium browser. See `docs/conformance-status.md` for the latest recorded run and its exact scope, and `README.md` for test commands.

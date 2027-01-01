@@ -5,174 +5,131 @@
 **Deadline:** January 11, 2027, 8:00 am PT  
 **License:** MIT
 
-> **Before you submit:** both repos are public and both sites are live on GitHub Pages (verified January 1, 2027). The demo video is **not recorded yet**, and the alternate-host URL is optional. Record the video from [demo/script.md](demo/script.md), paste the public YouTube link below, then submit. Open every link in a signed-out browser before you submit.
+> **Before you submit:** replace the video placeholder below, check both live URLs, and confirm the deadline and submission fields on the official Devpost page. Do not paste API keys into the form or the video.
 
-## Devpost fields
+## Name
 
-### Project name
+**OpenCall Relay — two student pages, one team pact**
 
-**OpenCall Relay**
+## Tagline
 
-### Elevator pitch (short tagline)
+Two static student pages compare a 10-field work card and negotiate a team pact before names or contact details are shared.
 
-I am a UNC first-year student, and my site's agent asks a directory site's agent which real open calls fit me. It shares only ten chosen fields and stops at a plain consent gate before any data leaves or any output is built. Any static website can be that callable agent: it publishes its agent code and data over HTTP. No server, no API key, no account.
+## Links
 
-### Links
+- Live Site A (student page): https://pmg65247.github.io/opencall-relay/
+- Live Site B (labeled sample peer page): https://pmg65247.github.io/opencall-directory/
+- Source: https://github.com/pmg65247/opencall-relay
+- Protocol spec: https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md
+- Reusable consent widget: https://pmg65247.github.io/opencall-relay/widget/
+- Video: **TODO — add the public YouTube URL after recording** (under 2 minutes)
 
-| Field | Value |
-| --- | --- |
-| Open spec (`SPEC.md`) | `https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md` |
-| Public student site (Site A) | `https://pmg65247.github.io/opencall-relay/` |
-| Public directory site (Site B) | `https://pmg65247.github.io/opencall-directory/` |
-| True second-origin Site B (recommended) | `[optional: your alternate-host URL, e.g. https://opencall-directory.pages.dev/]` |
-| Source repository | `https://github.com/pmg65247/opencall-relay` |
-| Site B mirror repository | `https://github.com/pmg65247/opencall-directory` |
-| Reusable widget demo | `https://pmg65247.github.io/opencall-relay/widget/` |
-| Demo video (YouTube, public) | `[paste the PUBLIC YouTube link here]` |
-| Video length | `[e.g. 1:26 — must be under 2:00]` |
+## Inspiration
 
-**Two-origin note for judges:** two GitHub Pages project URLs under `pmg65247.github.io` share one origin. The browser flow still fetches the files over HTTP and works at those URLs, but the true two-origin split is shown by running `npm run serve` locally (`http://127.0.0.1:8080/` → `http://localhost:8081/`) or by opening Site A with `?directory=` pointing at an alternate-host Site B. The video uses the local loopback origins because they are two real origins with zero setup.
+I am a first-year student at UNC trying to enter the Cognizant Open Agentic Web Challenge. I have a project idea and about 15 focus hours a week, but I need a teammate who can cover design and research. The usual path is a public post, a form, or a group chat. That path asks for a name, school and contact handle before either side knows whether the match makes sense.
 
-### Built with
+I wanted the first conversation about a team to happen between two pages, not between two inboxes. Each page should publish its own rules and agent. The student should see exactly what leaves the page, get a counter-offer in plain words, and approve again before a draft is built.
 
-HTML5, CSS, vanilla JavaScript (ES modules), Node.js, Node test runner, Playwright (dev-only), the Open Agentic Web MVP spec, a bring-your-own-key chat (Otari / OpenRouter providers supplied by the official runtime), GitHub Pages, MIT license.
+That is the flip of the usual agentic website. Most sites add a chat box that answers one visitor. Here Site B publishes a deterministic agent as static files, and Site A's agent fetches and calls it after consent. The site is the agent.
 
-### Inspiration
+## What it does
 
-I am Pushpit, a first-year student at UNC, and I want to enter the Cognizant Open Agentic Web Challenge. It closes January 11, 2027 at 8:00 am PT, and it is one of ten real open calls in this directory. Each call has its own deadline, team limit, travel rule and tool ask. I did not want to repeat my details site after site before I knew whether a call fit.
+1. On Site A, the visitor builds a 10-field work card: adult yes/no, student yes/no, region, work modes, themes, skills they bring, skills they need, role, weekly hours and team size. Names, school, email, GitHub/Discord handles, private notes and API keys cannot enter the card.
+2. A first consent card names the peer origin and lists all 10 shared fields and every private field that stays local. Declining makes zero requests.
+3. After approval, Site A reads the peer page's `agent-manifest.json`, declared network file, peer agent module and `data/peer.json` over HTTP with CORS. The peer agent code is fetched from Site B, not copied into Site A.
+4. The agents exchange `hello → ready`, then `offer → counter`. The peer agent reads only the 10 fields, applies the rules its page publishes, scores fit out of 100, lists conflicts, and returns a counter-offer with team size, roles, hours and draft milestones.
+5. With the default card, team size 4 meets the peer limit of 3. The reply scores **90/100**, marks `team_size` as one open item, and proposes a team of 3. A team of 3 scores 100/100 with no conflicts.
+6. A second consent card explains the draft, the one `commit` message and what stays local. On approval, Site A sends `commit → pact` and writes the Markdown draft in this browser. The visitor can copy or download it.
 
-I also did not want to build another chat box that only answers one visitor. The obvious way to use an open agentic website is to add an assistant to one site. I flipped it: my student site's agent calls a directory site's agent, and the directory publishes its agent as static files that any other site can load. That made the question concrete: can two independent static sites hold a real agent-to-agent negotiation in the browser, with my consent first?
+Nothing is emailed, posted, or submitted to any organizer. No model key is needed for the Relay Console.
 
-### What it does
+## How we built it
 
-**OpenCall Relay starts with one real user and one real call: me and the Cognizant Open Agentic Web Challenge.** On my student site I open the Relay Console. I am an 18+ UNC first-year; the card carries only the facts a match needs: age band, student status, US/NC, work modes, themes, team size, focus hours and stack. I click **Start lookup**. A consent card names the directory origin and the ten fields that will leave. I approve. The directory agent checks the ten calls and returns five eligible ones; the top three are the Cognizant Open Agentic Web Challenge (97), Hack-Nation Global AI (97) and SyntaxHacks (90). I pick up to three; a second card comes before the pitch pack, and the pack stays local. Nothing is emailed, posted, submitted or sent to an organizer.
+- **Static sites only.** HTML, CSS and browser ES modules. No server, database, account or paid service.
+- **Official Open Agentic Web files on both sites.** Manifest, resolved network built by the official builder, browser runtime, optional BYOK assistant, discovery files and action bridge.
+- **A small written protocol, `teampact/1`.** It defines the message envelope, three message pairs, a fixed 10-field card, hard limits, deterministic scoring, conflict codes, counter-offer shape, pact shape and the two consent gates. The full spec is in `SPEC.md`.
+- **Peer loading as the spec intends.** Site A imports the peer module from Site B's origin over HTTP after consent. Messages run in the caller's browser. There is no hidden backend.
+- **A reusable consent widget.** `widget/opencall-relay-consent.js` and its CSS are imported by Site A and published as a standalone demo for other static sites. It makes no network call and resolves only after a choice.
+- **Official network + optional BYOK assistant.** Each site declares a spec-shaped network and two local-page actions. The assistants can read page facts and lock a local draft or note after browser confirmation. They cannot contact the other site, send email or submit anything.
 
-Under the hood, **OpenCall Relay** is an open protocol (`opencall-relay/1`, in [SPEC.md](https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md)) plus two static sites that implement it on separate origins:
+### The protocol in one table
 
-- **Site A — student portfolio agent (caller).** It holds a demo student card: 18+, UNC first-year, US/NC, online or travel with support, AI agents / voice / developer tools / science, a small team, 15 focus hours per week, JavaScript / Python / GitHub Pages. Hard limits stay on the student side. The card that can leave has exactly 10 fields and never includes name, school, email, GitHub handle or keys.
-- **Site B — OpenCall Directory (publisher).** A public directory of ten real open calls, each with deadline, prize, eligibility, format, travel support, themes, required tools, submission asks, official links and a confidence note. It publishes its agent manifest, resolved network file, agent module and `data/calls.json` over HTTP.
+| Message | Reply | What changes |
+| --- | --- | --- |
+| `hello` | `ready` | Peer label, sample note, target call, allowed fields and disclosure |
+| `offer` | `counter` | Card, planning date → score, reasons, conflicts, counter-offer, milestones |
+| `commit` | `pact` | Card, planning date → local draft with call links, roles, hours, milestones, clauses |
 
-The flow, end to end:
+### Scoring
 
-1. Site A's agent fetches Site B's public `agent-manifest.json`, network file, agent module and calls data over HTTP with CORS and no key, **only after the visitor approves a plain consent card**. Decline makes zero requests.
-2. The student card and a planning date go into `hello`, `search` and `negotiate` messages. The directory agent reads only the 10 allowed fields, checks hard eligibility, excludes passed deadlines, scores fit, explains reasons, flags conflicts (`travel`, `team_size`, `tool_requirement`, `not_enough_time`, `too_close`) and returns a three-step pitch outline per call. For the default card on December 25, 2026 it checks 10 calls and returns 5 eligible ones; the top three are Open Agentic Web (97), Hack-Nation Global AI (97) and SyntaxHacks (90).
-3. The student picks up to three calls. A **second consent card** appears before the pitch pack is built. The pack is local Markdown. **Nothing is emailed, posted, submitted or sent to any organizer.**
-4. A live log shows every HTTP read and each message with its direction; the raw public manifests are visible on screen.
-5. When the directory URL is offline or wrong, the page shows a clear error card and no fake matches.
-6. Both sites also ship the official spec-shaped assistant with an optional bring-your-own-key model box. The Relay Console itself is deterministic and works without any key.
+Base 30, shared themes 0–15, two-way skill complement 0–30, weekly hours 0–12, role 0–8, team size 0–5, minus 5 per conflict. Hard refusals stop before scoring: adult, student-only (if the peer sets it), shared work mode, and deadline not passed.
 
-### What is new here (honest)
+## Design decisions
 
-The agent manifest, resolved network file, browser runtime, peer-loading model and bring-your-own-key chat come from the Open Agentic Web MVP spec (`cognizant-ai-labs/agentic-web`). Discovery is that spec's job.
+- **Consent is a data boundary, not a dialog at the end.** The card lists the exact shared fields before any fetch. The peer agent keeps only the allowlisted fields; extra private fields are dropped and never echoed. Tests inject private canary values and assert they do not appear in the reply.
+- **The peer can say no or counter.** A team size over the peer's limit is not hidden or silently reduced. It becomes a visible open item and a counter-offer. The student can accept it or change the card and ask again.
+- **A short runway is a warning, not a refusal.** A planning date close to the deadline adds a `too_close` conflict and still lets the student see the counter-offer.
+- **The honest limits are in the product, not only the README.** The peer page says "not a real student" in the hero, the card, the data file, the peer reply and the pact. The UI says the peer owner has not confirmed this specific pact. The live log shows messages running in the tab.
+- **The demo works with no key.** The Relay Console is deterministic. The optional assistant follows the official BYOK model and is not required for the flow.
 
-What I added on top:
+## Judging criteria
 
-- **The flip: a site that is called, not a chat box that answers.** The official spec already supports linked peer sites. This entry makes that link the product. The directory publishes its agent as static files; the student site's agent loads and calls it. The main flow has no chat and no model key. The directory site receives no card and no message; its module runs in the caller's browser.
-- **A small application protocol.** `opencall-relay/1` defines a same-origin relay file contract (`relay_agent` block, module, data), three message pairs (`hello`, `search`, `negotiate`), a fixed 10-field card that both sides filter, deterministic scoring and conflict rules, and logging.
-- **Two real static sites that run it end to end.** The caller fetches the callee's agent code from the callee's origin after consent, then runs the negotiation in the browser. No server process, no POST.
-- **Two consent gates in the flow.** One before any fetch, one before any output. Automated browser checks assert that declining the first gate produces no cross-site request.
-- **A readable trace.** Every HTTP read and message is visible, along with the raw files and the honest label that the module runs in this browser.
-- **A deterministic reference agent** with no imports and no DOM access, so the same file runs in the browser and in Node tests.
+- **Technological Implementation.** Both sites publish valid spec manifests and resolved networks; the peer agent is a portable ES module fetched cross-origin after consent; the protocol, scoring, hard limits and card sanitizer have reference code and 30 Node tests; the two-origin local server test checks CORS, origin checks and 404/403 paths.
+- **Design.** The page leads with one plain promise, shows the exact card payload, uses two simple consent cards, explains every score and conflict in ordinary words, and shows the live trace and raw files. The peer page labels itself as sample data at every level.
+- **Potential Impact.** Student team formation is a real, recurring problem. The pattern extends to any pair of static pages that want to compare fit before sharing contacts: project partners, study groups, local clubs, open-source maintainers. The protocol and widget are MIT licensed and reusable.
+- **Quality of the Idea.** It flips the sponsor's product from "add a chat box" to "publish an agent another page can call". It uses the peer-loading model for a concrete negotiation, with a counter-offer and two consent gates, rather than ranking a list of links.
 
-What I do **not** claim: this is not a standards-body specification and has no outside adopters or partners. The consent card is an interface control, not a security boundary; the browser origin rules are the boundary. Because the caller imports the publisher's module, that code runs with the caller page's privileges; load only publishers you trust. A real LLM reply was not tested here because no key was available. The directory data is a dated snapshot.
+## Challenges
 
-### How we built it
+- **Keeping the sample honest without making the demo weak.** I wanted a real peer agent with real rules and a real counter-offer, but I do not have a real teammate who agreed to publish a page. The answer was a clearly labeled sample peer page, a real target call, and a draft pact that says its owner has not confirmed. Pushpit is the only real user.
+- **Making cross-origin loading work on static hosting.** Site A checks that the peer module, network and data stay on the peer's declared origin. It fetches them only after the first consent card. No credentials go to another origin.
+- **Keeping private fields out at every layer.** The card builder, the peer sanitizer and tests each enforce the 10-field allowlist. Canary tests inject names, emails, schools and fake API keys and assert they never appear in a counter or pact.
+- **Avoiding a crowded "contest directory" idea.** A list of open calls or a deadline tracker is easy to build and already crowded in this challenge. Team formation before contact is narrower, more human, and uses the two-site link for a real negotiation.
+- **Preview-host auth vs. the optional runtime.** The official runtime fetches its manifest with `credentials: "omit"`, which the signed preview host rejects. The Relay Console uses `credentials: "same-origin"` and works. On a public static host with no sign-in gate, the optional assistant loads normally.
 
-- Started from the official `cognizant-ai-labs/agentic-web` repository (checked at commit `2775370`). Read the spec, the `agentify-website` skill, the runtime and the conformance checker.
-- Built both sites as static HTML/CSS/JS with no paid services. The local server (`scripts/serve.mjs`) serves Site A on `127.0.0.1:8080` and Site B on `localhost:8081` with CORS, so the two origins are genuinely different in a browser.
-- Wrote the directory agent as a portable ES module (`site-b/relay/directory-agent.js`): no imports, no DOM, no key. Site A imports it over HTTP from Site B's origin after consent, following the spec's peer-loading model. Messages execute in the caller's browser against the fetched module; there is no server-side POST. The UI says this plainly.
-- Wrote the student-side relay (`relay/student-agent.js`) for the 10-field card, local constraint checks, safe URL rules, same-origin validation of the directory's published relay paths, a fetch helper that logs every read, and protocol reply checks.
-- Wrote the protocol down first in `SPEC.md`: publisher contract, caller contract, message formats, card schema, scoring rules, logging, security limits and versioning. Wrote the README around the same one-line claim and cut anything that did not support it.
-- Researched all ten calls from official pages on December 25, 2026. Corrected Mindcase to the official Jan 17, 2027 deadline, noted Future AGI's earlier Dec 31 registration cutoff, itemized Cognizant's cash and Otari credits, and labeled SyntaxHacks' headline as a mixed package rather than cash. Unverified details are marked in each listing instead of being presented as fact.
-- Added the official runtime, manifests, resolved networks, BYOK assistant, local page actions and irreversible-action confirmations to both sites. Built networks with the official `build_network.mjs`.
-- Packaged the consent card and raw public-file reader as a reusable, dependency-free widget in `widget/`.
-- Tested with Node's test runner (33 tests), the official conformance checker, and a Playwright walkthrough that captures screenshots and runs 22 browser checks.
+## Accomplishments
 
-### Challenges
+- A working two-site flow with a real counter-offer: default card **90/100**, proposed team **3**, one open item; team of 3 scores **100/100**.
+- A written protocol (`teampact/1`) with a reference implementation and tests for each rule.
+- Two consent gates: zero requests before the first approval, no commit or draft before the second.
+- 30 passing Node tests and a passing data check.
+- Official spec files on both sites, rebuilt with the official builder.
+- A reusable consent widget with its own demo page and guide.
+- A live log and raw public files that let a judge inspect every HTTP read and message.
+- A target call checked against the official page on December 25, 2026, with the exact deadline and links.
 
-- **Two origins without a server.** GitHub Pages gives static files only. The spec's peer-loading approach — publish a module and data on the directory origin, load them from the caller after consent — makes genuine cross-origin agent messages possible without hosting a backend. Explaining that honestly in the UI and README mattered more than pretending there was a server.
-- **Two GitHub Pages URLs, one origin.** Under one account, project Pages share `pmg65247.github.io`. I documented the limit and the fix (alternate host or custom domain for Site B) instead of calling it cross-origin when it is not. Locally, loopback host names give a real split.
-- **A consent flow that cannot be bypassed by accident.** The lookup only starts after the card resolves. The pack only builds after the second card. Declining the first card leaves the log empty and makes zero cross-site requests. Browser checks assert this.
-- **Keeping private data out at every layer.** The card builder, the directory sanitizer and the tests each reject or drop extra fields; tests inject canary values and assert they never appear in a reply. A test also caught an age-check bug where an adult flag false could slip past an 18+ call because of the age band; the eligibility check and tests were fixed.
-- **Official action schema limits.** The official runtime's schema checker rejected `uniqueItems` on my first action definition. I read the runtime's supported keywords, removed it, and kept duplicate protection in the action handler. Both official assistants then booted and passed the page checks.
-- **Mobile overflow.** A long `<pre>` line inside a CSS grid expanded the directory hero on a 390 px phone and clipped text. Fixed with `minmax(0, 1fr)`, `min-width: 0`, and tighter mobile type. Browser checks now assert no clipped hero/header elements.
+## What we learned
 
-### Accomplishments
+- A clear consent boundary changes the design, not just the copy. It forced the card to be small and made the flow easier to explain.
+- A counter-offer is more useful than a score. The team-size conflict shows the peer's limit in plain words and gives the student a next step.
+- Honesty can be a feature. Labeling the peer as sample data and saying the owner has not confirmed made the draft more trustworthy, not less.
+- Browser checks are for layout and behavior; Node tests are for rules and privacy invariants. The private-field canary tests are the ones I trust most.
 
-- A working cross-origin flow between two static sites with no API key and no paid service.
-- A written protocol (`SPEC.md`) with a reference implementation and tests for each rule.
-- Official conformance **PASS** on both sites: 26 PASS, 1 WARN (local HTTP), 1 INFO (live model skipped because no key was set), 0 FAIL each.
-- 33 passing Node tests and 22 passing browser checks with 0 console errors.
-- Ten real, source-linked calls with explicit confidence notes and corrected dates.
-- A reusable widget with a live demo page and integration guide.
-- A privacy model a judge can inspect in the network log: only 10 fields leave, and the pack stays local.
+## What's next
 
-### What we learned
+- Swap in a real teammate page with that person's own rules and confirmation step, then test whether the protocol reads clearly to someone who did not write it.
+- Add a second real peer page and a way to ask two or three peers in one sitting, still with one consent card per origin.
+- Publish the consent widget and `teampact/1` for other static sites, and collect one independent implementation.
+- Keep the target call facts fresh and link every deadline to the official page.
 
-- A clear consent boundary is a design feature, not a dialog box added at the end. It changed what data the agents exchange and made the demo easier to explain.
-- Writing the spec first forced hard choices: what runs where, what is required, what is only a reference rule, and what is honestly not covered. The claim became one sentence I can repeat.
-- The spec's peer-loading model is a good fit for static hosting, but the honest description — "the caller fetches the module and runs it in this tab" — has to appear wherever the flow is described.
-- Data accuracy is part of the product. Three of the ten listings had a detail that needed a correction or a caveat (Mindcase's date, Future AGI's registration cutoff, SyntaxHacks' mixed prize package). A `confidence` field and visible notes are better than a confident wrong number.
-- Browser checks are for layout and behavior; Node tests are for rules and privacy invariants. The age-check bug was found by writing the test, not by clicking the happy path.
+## Try it
 
-### What's next
+1. Open **Site A**: https://pmg65247.github.io/opencall-relay/ (or `http://127.0.0.1:8080/` after `npm run serve`).
+2. Keep the default work card and click **Ask the peer page**.
+3. On the first consent card, check the origin, shared fields and kept-local fields. Click **Allow this ask**.
+4. Show the **90/100** counter-offer, the `team_size` open item and the proposed team of 3.
+5. Click **Review the pact draft**, read the second consent card, and click **Approve and build the pact**.
+6. Copy or download the Markdown. Confirm that nothing was sent or posted.
+7. Change team size to 3 and ask again to see **100/100** with no open items. Choose **Jan 7 test** to see the `too_close` warning.
 
-- Get one independent implementation of `opencall-relay/1` (another static site that acts as caller or publisher) to test whether the spec is readable and complete.
-- Deploy Site B on a host different from Site A and run the full flow across real HTTPS origins. The default GitHub Pages pair shares one origin.
-- Sandbox the publisher module in a worker so a caller does not trust imported code with its full page privileges.
-- Test the optional BYOK assistant with real model keys from Otari and OpenRouter.
-- Keep listings fresh with a small manual verification pass and update the snapshot date.
+## Submission checklist
 
-### Try it out
+- [x] Site A is public and loads with CORS: https://pmg65247.github.io/opencall-relay/
+- [x] Site B is public and loads with CORS: https://pmg65247.github.io/opencall-directory/
+- [ ] Live flow checked after the Team Pact push in a real browser
+- [ ] Video recorded (under 2 minutes, public on YouTube, entrant explains the work)
+- [ ] Video URL added here and on Devpost
+- [ ] Devpost form filled: description, screenshots, live URL, repo, optional tools
+- [ ] Official rules and deadline rechecked on Jan 11 before 8:00 am PT
 
-1. Open **Site A** (`https://pmg65247.github.io/opencall-relay/`) and **Site B** (`https://pmg65247.github.io/opencall-directory/`).
-2. On Site A, click **Start lookup**. Read the consent card and approve it.
-3. Watch the live log and raw files fill in. Read the top matches, reasons, conflicts and pitch outlines.
-4. Click **Review shortlist & pitch pack**, approve the second card, and copy or download the pitch pack. Confirm that nothing was sent or posted.
-5. For error handling, change the directory URL to `http://localhost:59999/` and run another lookup; the page shows an error card and no matches.
-6. To see the true two-origin split, run locally with `npm run serve` and compare `http://127.0.0.1:8080/` with `http://localhost:8081/`, or open Site A with `?directory=[alternate-host Site B]`.
-
-### Screenshots for Devpost
-
-Use fresh captures from the live sites if possible. Local captures are in `screenshots/`:
-
-1. `screenshots/01-student-home.png` — Site A first screen.
-2. `screenshots/02-consent-card.png` — consent card before any request; shared vs local lists.
-3. `screenshots/03-matches.png` — ranked matches with reasons and pitch outline.
-4. `screenshots/06-manifests-and-log.png` — raw manifests and live cross-site log.
-5. `screenshots/04-pitch-consent.png` — second consent before the pack.
-6. `screenshots/05-pitch-pack.png` — pitch pack built locally.
-7. `screenshots/08-tight-deadline-conflicts.png` — tight-deadline conflict example.
-8. `screenshots/09-error-handling.png` — offline directory error.
-9. `screenshots/10-directory-home.png` — Site B home.
-10. `screenshots/11-directory-calls.png` — directory listings.
-11. `screenshots/07-assistant-chat.png` — official spec-shaped assistant with BYOK box.
-
-Optional mobile shots: `14-mobile-student.png`, `15-mobile-consent.png`, `16-mobile-directory.png`.
-
-### Additional information
-
-- **Open spec:** [SPEC.md](https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md) — the protocol, file contract, message formats, card schema, scoring rules, security limits and versioning.
-- **Data snapshot:** December 25, 2026. Sources and confidence notes: [docs/verified-calls.md](https://github.com/pmg65247/opencall-relay/blob/main/docs/verified-calls.md).
-- **Not affiliated with any organizer.** The directory is a planning aid. It does not submit applications or contact organizers.
-- **Demo persona:** Pushpit Maggo, first-year student at UNC, US/NC, 18+. Only the public GitHub handle `pmg65247` is used. No private contact details are in the repo or the card.
-- **Otari credits:** if the Devpost form asks for an Otari account email for credits, enter your own Otari account email. Never paste an API key into the form, a repo file or the demo video.
-- **Official spec compliance:** public manifests, resolved networks, reference runtime, BYOK model box, grounded site actions, irreversible-action confirmations, MIT license.
-
-## What Pushpit must do next
-
-Do these in order. The build, tests, push and Pages deploy are done. The remaining items are an optional alternate host, recording, Devpost fields and submission.
-
-- [x] **1. Check the repo.** `npm run check:local` passed: data check + 33 Node tests, 0 failures (January 1, 2027).
-- [x] **2. Push the main repo and enable Pages.** `https://github.com/pmg65247/opencall-relay` is public, Pages serves `main` / root, and `https://pmg65247.github.io/opencall-relay/` loads with the widget demo at `/widget/`.
-- [x] **3. Publish Site B.** `https://github.com/pmg65247/opencall-directory` is public, Pages serves `main` / root, and `https://pmg65247.github.io/opencall-directory/` loads with the directory.
-- [x] **4. Verify the deployed flow.** In a browser on the live Site A: 0 directory requests before consent, all four reads after consent, matches and pitch pack built, no requests after the pack, 0 console errors. `agent-manifest.json` returns HTTP 200 with `access-control-allow-origin: *`.
-- [ ] **5. Optional: make the production split truly cross-origin.** Deploy the same `site-b/` contents to an alternate static host (Cloudflare Pages or Netlify are free) or add a custom domain to the Site B repo. Set that URL in `config.js` or use `?directory=`. Confirm the Site A log reads all files from that different origin. The default GitHub Pages pair shares one origin; the local loopback demo shows the true split.
-- [ ] **6. Record the video in your own voice.** Follow [demo/script.md](demo/script.md). Start `npm run serve`; use `http://127.0.0.1:8080/?plan=2026-12-25` and `http://localhost:8081/` so both origins show in the address bar. Keep the final video under 90 seconds (Devpost allows under 2 minutes). Trim dead time.
-- [ ] **7. Upload to YouTube as Public.** Title it `OpenCall Relay — any static site can be a callable agent | Cognizant Open Agentic Web Challenge`. In a signed-out window, confirm the video plays, is audible, is public, and is under 2 minutes. Put the link in this file and on Devpost.
-- [ ] **8. Optional: verify the real-model chat path with your own key.** Open the assistant on each deployed site, paste your own Otari or OpenRouter key in the model settings, ask one question, and confirm a reply. Do not show the key on camera or paste it into any file. If you do not test this, the deterministic Relay Console demo still meets the brief; do not claim a live model reply was shown.
-- [ ] **9. Refresh Devpost screenshots if needed.** Use fresh screenshots from the deployed sites, or upload the local ones in `screenshots/`. Include the consent card, matches/log, Site B listings and an error state.
-- [ ] **10. Fill in Devpost and submit early.** Paste the fields above, replace the remaining bracketed links (video and optional alternate host), add the built-with tags, upload screenshots and the public YouTube link. Submit before **January 11, 2027, 8:00 am PT** — aim for January 10. After submitting, open the Devpost page while signed out and click every link, including the video, both sites, the spec, the repo and the widget.
-- [ ] **11. Keep proof.** Do not make the repo private, delete the video, or change the Site B URL after submission without updating Devpost. Save confirmation emails and the Devpost URL.
-
-If the optional Otari credits require an account email, use your own Otari account email. The project works without any Otari key in the deterministic demo.
+**Screenshots to upload:** `screenshots/01-student-home.png`, `02-consent-card.png`, `03-counter-offer.png`, `04-pact-consent.png`, `05-team-pact.png`, `06-manifests-and-log.png`, `07-peer-page.png`, `08-peer-card.png`.

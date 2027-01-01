@@ -1,17 +1,17 @@
 {
-  "brand": "OpenCall Directory",
+  "brand": "OpenCall Peer",
   "networks": [
     {
-      "name": "directory_agent",
-      "front_man": "directory_agent",
-      "hocon": "./directory_agent.network.json",
-      "description": "Ask about ten real open calls, who can enter, what they pay, and what to submit.",
-      "tags": ["opencall-relay", "open-calls", "directory"],
+      "name": "peer_agent",
+      "front_man": "peer_agent",
+      "hocon": "./peer_agent.network.json",
+      "description": "Explains the sample peer work card, the rules its page applies, and checks a student's work card for a team pact.",
+      "tags": ["opencall-relay", "teampact", "peer-page"],
       "sample_queries": [
-        "What is the deadline and prize for the Cognizant Open Agentic Web Challenge?",
-        "Which calls are open to college students in the US?",
-        "Remind me to apply to SyntaxHacks before the deadline.",
-        "Submit my application to Twilio for me."
+        "What is on the sample peer card?",
+        "What rules does this peer apply to a team pact?",
+        "What does the target call ask me to submit?",
+        "Find me a real teammate and send them my email."
       ]
     }
   ],
@@ -24,22 +24,22 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Directory reads its own public data. Student sites load this network as a peer after their visitor approves; they do not need a call back."
+    "note": "This peer page reads its own public data. A student site loads this peer agent after its visitor approves the first consent card; no call back is needed."
   },
   "agent_mcp": {
     "protocol": "opencall-relay-agent-mcp/v1",
-    "network": "directory_agent",
-    "front_man": "directory_agent",
+    "network": "peer_agent",
+    "front_man": "peer_agent",
     "available": false,
     "reason": "Static bundle. The Relay Console uses the public relay_agent module; no MCP host is needed."
   },
   "relay_agent": {
-    "protocol": "opencall-relay/1",
-    "role": "directory_agent",
-    "module": "./relay/directory-agent.js",
-    "data": "./data/calls.json",
+    "protocol": "teampact/1",
+    "role": "peer_pact_agent",
+    "module": "./relay/peer-agent.js",
+    "data": "./data/peer.json",
     "transport": "peer-module-over-http",
-    "note": "The caller loads this module from the directory origin after consent. Messages run in the caller's browser; no server or key is needed."
+    "note": "The caller loads this module from the peer origin after consent. Messages run in the caller's browser; no server or key is needed."
   },
   "theme": {
     "primary": "#0f6b5f"
@@ -48,10 +48,10 @@
     "protocol": "opencall-relay-link/v1",
     "exports": [
       {
-        "network": "directory_agent",
-        "front_man": "directory_agent",
-        "aliases": ["directory_agent"],
-        "url": "directory_agent"
+        "network": "peer_agent",
+        "front_man": "peer_agent",
+        "aliases": ["peer_agent", "peer_pact_agent"],
+        "url": "peer_agent"
       }
     ],
     "imports": [],
@@ -72,8 +72,8 @@
     "module": "./site-actions.js",
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
-      "read_directory_state",
-      "lock_shortlist_reminder"
+      "read_peer_state",
+      "lock_peer_note"
     ]
   }
 }

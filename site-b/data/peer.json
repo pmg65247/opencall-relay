@@ -1,0 +1,80 @@
+{
+  "schema": "teampact-peer/1",
+  "checked_on": "2026-12-25",
+  "labels": {
+    "themes": {
+      "ai-agents": "AI agents",
+      "web": "Open web",
+      "voice": "Voice AI",
+      "dev-tools": "Developer tools",
+      "science": "Science",
+      "social-good": "Social good",
+      "open-source": "Open source"
+    },
+    "skills": {
+      "javascript": "JavaScript",
+      "python": "Python",
+      "github-pages": "GitHub Pages",
+      "agents": "AI agents",
+      "design": "Design",
+      "research": "Research",
+      "video": "Video",
+      "writing": "Writing",
+      "data": "Data",
+      "voice": "Voice",
+      "web": "Web",
+      "presentation": "Presentation"
+    },
+    "roles": {
+      "builder": "Builder",
+      "designer": "Designer",
+      "researcher": "Researcher",
+      "presenter": "Presenter",
+      "data": "Data",
+      "generalist": "Generalist"
+    }
+  },
+  "peer": {
+    "label": "sample_peer",
+    "display_name": "Sample peer page",
+    "note": "Sample peer data for this demo. This is not a real student. Replace it with a real teammate page before a real ask.",
+    "is_adult": true,
+    "students_only": true,
+    "region": "US",
+    "accepts_modes": ["online", "hybrid"],
+    "min_hours": 8,
+    "team_max": 3,
+    "role": "designer",
+    "roles_wanted": ["builder"],
+    "card": {
+      "is_adult": true,
+      "is_student": true,
+      "region": "US",
+      "work_modes": ["online", "hybrid"],
+      "themes": ["ai-agents", "web"],
+      "brings": ["design", "research", "writing"],
+      "needs": ["javascript", "python", "agents"],
+      "role": "designer",
+      "weekly_hours": 10,
+      "team_size": 3
+    }
+  },
+  "call": {
+    "id": "cognizant-open-agentic-web",
+    "name": "Open Agentic Web Challenge",
+    "organizer": "Cognizant AI Lab",
+    "deadline": "2027-01-11T08:00:00-08:00",
+    "deadline_label": "Jan 11, 2027, 8:00 am PT",
+    "url": "https://cognizant-agenticweb.devpost.com/",
+    "rules_url": "https://cognizant-agenticweb.devpost.com/rules",
+    "submission": [
+      "Public URL of a conforming agentic site: manifest, browser runtime, interface, and optional BYOK box",
+      "Text description and one or more screenshots",
+      "Public YouTube demo under 2 minutes, with the entrant explaining the work",
+      "Optional links to tools or services shared with the community"
+    ],
+    "note": "Facts checked on December 25, 2026 on the official Devpost page and rules. Confirm every fact before you submit.",
+    "verified_on": "2026-12-25",
+    "confidence": "high"
+  }
+}

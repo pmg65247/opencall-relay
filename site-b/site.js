@@ -13,7 +13,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can answer questions about the ten open calls in this directory: deadlines, prizes, eligibility, format, travel, tools, and what to submit. I can also lock a local reminder for one call you name. Nothing is sent or posted.";
+  static GREETING = "I can explain this sample peer work card, the rules this page applies, and the target call. I can also lock a local note in this browser. Nothing is sent or posted.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -21,10 +21,10 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    lock_shortlist_reminder: {
-      title: "Lock this shortlist reminder?",
-      sentence: "This saves the call and note as a locked reminder in this browser only. Nothing is emailed, posted, or submitted, and the reminder cannot be edited or removed from this page.",
-      confirm: "Lock the reminder",
+    lock_peer_note: {
+      title: "Lock this local note?",
+      sentence: "This saves the note in this browser only. Nothing is emailed, posted, or submitted, and the note cannot be edited or removed from this page.",
+      confirm: "Lock the note",
       decline: "Don't lock it",
     },
   };
@@ -210,17 +210,12 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    if (action === "lock_shortlist_reminder") {
-      const callId = String(args?.callId || "");
+    if (action === "lock_peer_note") {
       const note = String(args?.note || "");
-      if (!callId) {
-        return { refusal: "Choose a real call from the directory first." };
-      }
       if (!note.trim() || note.length > 240) {
-        return { refusal: "Add a reminder note of 1 to 240 characters." };
+        return { refusal: "Add a note of 1 to 240 characters." };
       }
       return {
-        "Call id": callId,
         "Your note": note,
         "Where it is saved": "This browser only (local storage for this demo)",
         "Sent to anyone": "No",

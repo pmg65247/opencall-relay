@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="OpenCall Directory: real open calls for students and builders, published as a public, machine-readable listing that browser agents can read.">
+    <meta name="description" content="OpenCall Peer: a labeled sample peer page that publishes a work card and a deterministic Team Pact agent. Not a real student.">
     <meta name="theme-color" content="#10202c">
-    <title>OpenCall Directory — Site B</title>
+    <title>OpenCall Peer — Sample peer page · Site B</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./assistant.css">
     <link rel="stylesheet" href="./styles.css">
@@ -14,21 +14,22 @@
     <script type="module" src="./site.js"></script>
   </head>
   <body>
-    <a class="skip-link" href="#calls">Skip to the open calls</a>
+    <a class="skip-link" href="#peer">Skip to the sample peer card</a>
 
     <header class="site-header">
       <div class="wrap header-row">
-        <a class="brand" href="./" aria-label="OpenCall Directory home">
+        <a class="brand" href="./" aria-label="OpenCall Peer home">
           <span class="brand-mark" aria-hidden="true"><span></span><span></span></span>
-          <span class="brand-text">OpenCall <em>Directory</em></span>
+          <span class="brand-text">OpenCall <em>Peer</em></span>
         </a>
         <nav class="site-nav" aria-label="Main">
-          <a href="#calls">Open calls</a>
+          <a href="#peer">Peer card</a>
+          <a href="#call">Target call</a>
           <a href="#for-agents">For agents</a>
-          <a href="#assistant-section">Ask the directory</a>
+          <a href="#assistant-section">Ask this page</a>
           <a class="nav-out" href="https://pmg65247.github.io/opencall-relay/" id="student-link">Student site <span aria-hidden="true">↗</span></a>
         </nav>
-        <span class="site-tag">Directory site · B</span>
+        <span class="site-tag">Sample peer page · B</span>
       </div>
     </header>
 
@@ -36,73 +37,63 @@
       <section class="hero">
         <div class="wrap hero-grid">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot"></span> A public directory for people and their agents</p>
-            <h1>Every open call,<br><span class="marker">ready for an agent to read.</span></h1>
-            <p class="lead">Ten real hackathons, competitions, and grants, checked on December 25, 2026. Each listing has the facts that matter: deadline, prize, eligibility, format, travel support, themes, required tools, and what to submit.</p>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> A labeled sample peer page</p>
+            <h1>One student page,<br><span class="marker">open to a pact.</span></h1>
+            <p class="lead">This page is sample data, not a real student. It publishes a 10-field work card and a deterministic peer agent. A student page can ask it for a team pact, and the agent applies the standing rules below before any contact.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#calls">Browse the calls</a>
+              <a class="button button-primary" href="#peer">See the sample card</a>
               <a class="button button-quiet" href="#for-agents">See the agent endpoint</a>
             </div>
-            <p class="hero-small">Dates and rules can change. Always confirm on the official page before you spend time or money.</p>
+            <p class="hero-small">Sample peer page for the OpenCall Relay demo. Replace it with a real teammate page and that person's own rules before a real ask. Target call facts checked December 25, 2026; confirm on the official page.</p>
           </div>
           <aside class="agent-peek" aria-label="Public agent endpoint">
             <div class="peek-head">
               <span class="peek-dot"></span>
               <span>public · no key · CORS enabled</span>
             </div>
-            <p class="peek-label">A browser agent can start here</p>
+            <p class="peek-label">A student agent can start here</p>
             <pre>GET /agent-manifest.json
-  → networks[0].name = "directory_agent"
-  → networks[0].hocon = "./directory_agent.network.json"
-  → relay_agent.module = "./relay/directory-agent.js"
+  → networks[0].name = "peer_agent"
+  → networks[0].hocon = "./peer_agent.network.json"
+  → relay_agent.module = "./relay/peer-agent.js"
+  → relay_agent.data   = "./data/peer.json"
 
-GET /data/calls.json
-  → schema = "opencall-directory/1"
-  → calls = 10</pre>
+messages: hello → ready · offer → counter · commit → pact</pre>
             <div class="peek-stats">
-              <div><strong>10</strong><span>real calls</span></div>
+              <div><strong>10</strong><span>card fields</span></div>
+              <div><strong>3</strong><span>team max</span></div>
               <div><strong>0</strong><span>keys needed</span></div>
-              <div><strong>1</strong><span>allowed origin</span></div>
             </div>
           </aside>
         </div>
       </section>
 
-      <section id="calls" class="calls-section wrap" aria-labelledby="calls-title">
+      <section id="peer" class="calls-section wrap" aria-labelledby="peer-title">
         <div class="section-head">
           <div>
-            <p class="eyebrow"><span class="eyebrow-dot"></span> The listings</p>
-            <h2 id="calls-title">Open calls, checked and structured.</h2>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> The sample peer</p>
+            <h2 id="peer-title">A work card, published on purpose.</h2>
           </div>
-          <p class="section-note">Every row is public data. The page and the directory agent read the same <code>data/calls.json</code> file.</p>
+          <p class="section-note">This page and the peer agent read the same <code>data/peer.json</code>. The card has 10 fields. Names and contact details are not in it.</p>
         </div>
+        <p class="sample-banner" id="peer-status" role="status">Loading the sample peer card from <code>data/peer.json</code>…</p>
+        <div id="peer-card" class="peer-grid" aria-live="polite">
+          <div class="loading-card">Loading the sample peer card…</div>
+        </div>
+        <div id="peer-rules" class="rules-panel"></div>
+      </section>
 
-        <div class="filter-bar" role="search" aria-label="Filter open calls">
-          <label class="filter-search">
-            <span class="sr-only">Search calls</span>
-            <input id="call-search" type="search" placeholder="Search by name, theme, or tool…" autocomplete="off">
-          </label>
-          <label class="filter-select">
-            <span>Theme</span>
-            <select id="theme-filter">
-              <option value="all">All themes</option>
-              <option value="ai-agents">AI agents</option>
-              <option value="voice">Voice AI</option>
-              <option value="dev-tools">Developer tools</option>
-              <option value="science">Science</option>
-              <option value="web">Open web</option>
-              <option value="gaming">Games and esports</option>
-              <option value="xr">Spatial / XR</option>
-              <option value="data">Live data</option>
-              <option value="open-innovation">Open innovation</option>
-            </select>
-          </label>
-          <span class="filter-count" id="filter-count" role="status">Loading calls…</span>
+      <section id="call" class="calls-section wrap" aria-labelledby="call-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-dot"></span> The target call</p>
+            <h2 id="call-title">One real call, checked and linked.</h2>
+          </div>
+          <p class="section-note">The peer agent builds milestones for this call only. It does not guess prizes, rules or deadlines.</p>
         </div>
-        <div id="calls-list" class="calls-list" aria-live="polite">
-          <div class="loading-card">Loading the open calls from <code>data/calls.json</code>…</div>
+        <div id="call-card">
+          <div class="loading-card">Loading the target call…</div>
         </div>
-        <p class="data-note"><strong>About the numbers:</strong> “Effort estimate” is an OpenCall Relay estimate, not an organizer figure. Prize values are shown as the organizer states them. Confidence notes where official rules were not fully readable.</p>
       </section>
 
       <section id="for-agents" class="agents-section" aria-labelledby="agents-title">
@@ -112,55 +103,60 @@ GET /data/calls.json
               <p class="eyebrow"><span class="eyebrow-dot"></span> For agents and builders</p>
               <h2 id="agents-title">Built to be read by software.</h2>
             </div>
-            <p class="section-note">The public files follow the Open Agentic Web MVP spec. The relay block is an extension that makes the deterministic directory agent portable.</p>
+            <p class="section-note">The public files follow the Open Agentic Web MVP spec. The relay block is an extension that makes the deterministic peer agent portable across origins.</p>
           </div>
           <div class="agents-grid">
             <article class="agent-card">
               <span class="agent-step">01</span>
               <h3>Public manifest</h3>
-              <p><code>agent-manifest.json</code> names the network, its front agent, the resolved network file, and the relay module. Any caller can read it with CORS and no credentials.</p>
+              <p><code>agent-manifest.json</code> names the network, its front agent, the resolved network file, the relay module and the peer card data. Any caller can read it with CORS and no credentials.</p>
               <div class="file-links">
                 <a href="./agent-manifest.json">agent-manifest.json ↗</a>
-                <a href="./directory_agent.network.json">directory_agent.network.json ↗</a>
+                <a href="./peer_agent.network.json">peer_agent.network.json ↗</a>
               </div>
             </article>
             <article class="agent-card">
               <span class="agent-step">02</span>
-              <h3>Deterministic directory agent</h3>
-              <p>The caller loads <code>relay/directory-agent.js</code> from this origin. It accepts three message types and reads only 10 allowed fields from a student card.</p>
+              <h3>Deterministic peer agent</h3>
+              <p>The caller loads <code>relay/peer-agent.js</code> from this origin after consent. It accepts three message types and reads only 10 allowed fields from a student work card.</p>
               <div class="message-types">
                 <code>hello → ready</code>
-                <code>search → matches</code>
-                <code>negotiate → plan</code>
+                <code>offer → counter</code>
+                <code>commit → pact</code>
               </div>
             </article>
             <article class="agent-card">
               <span class="agent-step">03</span>
-              <h3>Server-shaped, statically hosted</h3>
-              <p>No database, no key, no paid service. The agent runs in the caller's browser, as the spec's peer-loading model intends. The data and logic cross origins over HTTP; processing happens after consent.</p>
-              <a class="text-link" href="./data/calls.json">Read data/calls.json ↗</a>
+              <h3>Sample peer, not a person</h3>
+              <p>No database, no key, no paid service. The agent applies standing rules published by this page. Its owner has not confirmed any specific pact. A real teammate must still confirm on their own page.</p>
+              <a class="text-link" href="./data/peer.json">Read data/peer.json ↗</a>
             </article>
           </div>
           <details class="contract">
-            <summary>Relay message contract (v1)</summary>
+            <summary>Team Pact message contract (teampact/1)</summary>
             <div class="contract-body">
-              <p>Every message has <code>protocol: "opencall-relay/1"</code>, <code>from</code>, <code>to</code>, <code>type</code>, and <code>request_id</code>. The directory agent is <code>directory_agent</code>; the caller is <code>student_portfolio_agent</code>.</p>
+              <p>Every message has <code>protocol: "teampact/1"</code>, <code>from</code>, <code>to</code>, <code>type</code>, and <code>request_id</code>. The peer agent is <code>peer_pact_agent</code>; the caller is <code>student_pact_agent</code>.</p>
               <pre>{
-  "protocol": "opencall-relay/1",
-  "from": "student_portfolio_agent",
-  "to": "directory_agent",
-  "request_id": "search-…",
-  "type": "search",
-  "planning_date": "2026-12-25",
+  "protocol": "teampact/1",
+  "from": "student_pact_agent",
+  "to": "peer_pact_agent",
+  "request_id": "offer-…",
+  "type": "offer",
+  "planning_date": "2027-01-01",
   "card": {
-    "age_band": "18-19", "is_adult": true, "is_student": true,
-    "region": "US-NC", "work_modes": ["online", "hybrid"],
-    "travel": "with_support", "themes": ["ai-agents", "voice"],
-    "team_size": 4, "weekly_hours": 15,
-    "stack": ["javascript", "python", "github-pages"]
+    "is_adult": true,
+    "is_student": true,
+    "region": "US-NC",
+    "work_modes": ["online", "hybrid"],
+    "themes": ["ai-agents", "web"],
+    "brings": ["javascript", "python", "github-pages", "agents"],
+    "needs": ["design", "research", "video"],
+    "role": "builder",
+    "weekly_hours": 15,
+    "team_size": 4
   }
 }</pre>
-              <p>The reply has <code>type: "matches"</code>, ranked matches with <code>fit_score</code>, <code>reasons</code>, <code>conflicts</code>, and a three-step <code>pitch_outline</code>. Extra fields on a card are ignored and never returned.</p>
+              <p>The counter reply has <code>type: "counter"</code>, a <code>fit_score</code> out of 100, <code>reasons</code>, <code>conflicts</code>, and a <code>counter</code> with the proposed team size, roles, hours and draft milestones. With the default card, team size 4 meets the peer limit of 3, so the counter proposes 3 and marks one open item. Extra fields on a card are ignored and never returned.</p>
             </div>
           </details>
         </div>
@@ -170,14 +166,14 @@ GET /data/calls.json
         <div class="section-head">
           <div>
             <p class="eyebrow"><span class="eyebrow-dot"></span> Optional model-backed agent</p>
-            <h2 id="assistant-heading">Ask the directory</h2>
+            <h2 id="assistant-heading">Ask this page</h2>
           </div>
-          <p class="section-note">This chat runs the spec-shaped <code>directory_agent</code> network with your own model key. The listing page above needs no key.</p>
+          <p class="section-note">This chat runs the spec-shaped <code>peer_agent</code> network with your own model key. The page above needs no key.</p>
         </div>
         <div id="assistant" class="assistant">
-          <p class="assistant-intro">Ask what calls are listed, who can enter, what a call pays, or what it asks you to submit. You can also lock a shortlist reminder in this browser for calls you name.</p>
-          <p class="assistant-note">Your messages and the directory facts this assistant reads go to the LLM provider you choose below. The browser asks before an irreversible local action. This chat does not send email or submit anything to an organizer.</p>
-          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still browse every call on this page.</p>
+          <p class="assistant-intro">Ask about the sample peer work card, the rules this page applies, or the target call. You can also lock a local note in this browser. Nothing is sent or posted.</p>
+          <p class="assistant-note">Your messages and the page facts this assistant reads go to the LLM provider you choose below. The browser asks before an irreversible local action. This chat does not send email or submit anything to an organizer.</p>
+          <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still read the sample peer card on this page.</p>
           <div id="agent-app">
             <div data-ns-slot="header"></div>
             <div class="assistant-panels">
@@ -193,12 +189,12 @@ GET /data/calls.json
     <footer class="site-footer">
       <div class="wrap footer-row">
         <div>
-          <span class="brand-text small">OpenCall <em>Directory</em></span>
-          <p>Part of OpenCall Relay. MIT licensed. Listings checked December 25, 2026 from official pages. This directory is a planning aid, not the organizer of any listed call.</p>
+          <span class="brand-text small">OpenCall <em>Peer</em></span>
+          <p>Part of OpenCall Relay. MIT licensed. This is a labeled sample peer page, not a real student. Target call facts checked December 25, 2026 from the official page. This page is a planning aid and does not contact anyone or submit anything.</p>
         </div>
         <div class="footer-links">
           <a href="./agent-manifest.json">Manifest</a>
-          <a href="./data/calls.json">Calls JSON</a>
+          <a href="./data/peer.json">Peer JSON</a>
           <a href="https://github.com/pmg65247/opencall-relay">Source on GitHub</a>
         </div>
       </div>

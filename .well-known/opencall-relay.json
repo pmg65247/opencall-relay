@@ -6,7 +6,7 @@
       "front_man": "student_agent",
       "aliases": [
         "student_agent",
-        "student_portfolio_agent"
+        "student_pact_agent"
       ],
       "url": "student_agent"
     }

@@ -5,13 +5,13 @@
       "name": "student_agent",
       "front_man": "student_agent",
       "hocon": "./student_agent.network.json",
-      "description": "Ask about the demo student card, the limits kept on this side, and how to lock a local application pack for real calls you name.",
-      "tags": ["opencall-relay", "student-portfolio", "open-calls"],
+      "description": "Explains the demo student work card, the limits kept on this side, and locks a local team pact draft for the Open Agentic Web Challenge.",
+      "tags": ["opencall-relay", "teampact", "student-portfolio"],
       "sample_queries": [
-        "What does my student card share with the directory?",
-        "Lock an application pack for the Open Agentic Web Challenge and SyntaxHacks.",
+        "What does my work card share with a peer page?",
+        "Lock a local team pact draft for the Open Agentic Web Challenge.",
         "What hard limits stay on my side?",
-        "Send my card to every organizer and apply for me."
+        "Send my card to every student and contact them for me."
       ]
     }
   ],
@@ -24,7 +24,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "The optional chat uses local page actions. The Relay Console separately contacts the directory origin after an explicit consent card, following the Relay protocol."
+    "note": "The optional chat uses local page actions. The Relay Console separately contacts one peer origin after an explicit consent card, following the Team Pact protocol."
   },
   "agent_mcp": {
     "protocol": "opencall-relay-agent-mcp/v1",
@@ -34,11 +34,10 @@
     "reason": "Static bundle. A public MCP facade would need an application host."
   },
   "relay_agent": {
-    "protocol": "opencall-relay/1",
-    "role": "student_portfolio_agent",
+    "protocol": "teampact/1",
+    "role": "student_pact_agent",
     "module": "./relay/student-agent.js",
-    "policy": "./relay/directory-ids.js",
-    "note": "Publisher side of the Relay Console. The student's browser exposes only a minimal card to the directory agent after consent."
+    "note": "Caller side of Team Pact. The student's browser sends a 10-field work card to one peer agent after consent, and keeps contact details local."
   },
   "theme": {
     "primary": "#0f6b5f"
@@ -49,7 +48,7 @@
       {
         "network": "student_agent",
         "front_man": "student_agent",
-        "aliases": ["student_agent", "student_portfolio_agent"],
+        "aliases": ["student_agent", "student_pact_agent"],
         "url": "student_agent"
       }
     ],
@@ -72,7 +71,7 @@
     "bridge": "./bridge/action-bridge.html",
     "agentTools": [
       "read_student_state",
-      "lock_application_pack"
+      "lock_team_pact"
     ]
   }
 }

@@ -27,17 +27,17 @@ Copy the two files into your site, for example `vendor/opencall-relay-consent.js
   import { mountConsentCard, mountManifestViewer } from "./vendor/opencall-relay-consent.js";
 
   const choice = await mountConsentCard(document.querySelector("#consent-host"), {
-    title: "Let this agent contact the directory?",
-    destination: "https://directory.example/",
-    purpose: "Read the directory's public files and ask which calls fit my card.",
-    sharedFields: ["Age band 18–19", "Region: US-NC", "Themes: AI agents, Voice AI"],
-    keptLocal: ["Name", "Email", "API keys", "Messages to other sites"],
-    approveLabel: "Approve this lookup",
+    title: "Let my agent ask this peer page for a team pact?",
+    destination: "https://peer.example/",
+    purpose: "Read the peer page's public files and send my 10-field work card.",
+    sharedFields: ["is_adult: yes · is_student: yes", "region: US-NC · themes: AI agents, Open web"],
+    keptLocal: ["Name", "School", "Email", "API keys"],
+    approveLabel: "Allow this ask",
     declineLabel: "Not now",
   });
 
   if (choice === "allow") {
-    // Only now fetch the directory, send the card, or build the pack.
+    // Only now fetch the peer page, send the card, or build the draft.
   }
 </script>
 ```
@@ -68,7 +68,7 @@ Shows a raw public file with a small header.
 
 | Option | Purpose |
 | --- | --- |
-| `title` | Name of the file, for example `Directory manifest`. |
+| `title` | Name of the file, for example `Peer manifest`. |
 | `meta` | Short status line, for example `HTTP 200 · 2,421 bytes`. |
 | `href` | Optional link to open the original file in a new tab. |
 | `raw` | Exact file text. Written with `textContent`. |

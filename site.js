@@ -13,7 +13,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "I can explain the demo student card and the hard limits kept on this site. I can also lock a local application pack for one to three real calls you name. Nothing is sent or posted.";
+  static GREETING = "I can explain the demo student work card and the hard limits kept on this site. I can also lock a local team pact draft for the Open Agentic Web Challenge. Nothing is sent or posted.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after
@@ -21,10 +21,10 @@ export class AssistantMount {
    * leave this empty.
    */
   static DIALOGS = {
-    lock_application_pack: {
-      title: "Lock this application pack?",
-      sentence: "This saves the chosen calls and note as a locked pack in this browser only. Nothing is emailed, posted, or submitted, and the pack cannot be edited or removed from this page.",
-      confirm: "Lock the pack",
+    lock_team_pact: {
+      title: "Lock this team pact draft?",
+      sentence: "This saves the team size and note as a locked local draft in this browser only. Nothing is emailed, posted, or submitted, and the draft cannot be edited or removed from this page.",
+      confirm: "Lock the draft",
       decline: "Don't lock it",
     },
   };
@@ -210,17 +210,18 @@ export class AssistantMount {
    * :return: Details by label, {refusal: reason}, or {} when the action has none.
    */
   static reviewDetails(action, args) {
-    if (action === "lock_application_pack") {
-      const calls = Array.isArray(args?.calls) ? args.calls : [];
+    if (action === "lock_team_pact") {
+      const teamSize = Number(args?.teamSize);
       const summary = String(args?.summary || "");
-      if (calls.length < 1 || calls.length > 3) {
-        return { refusal: "Choose between one and three calls for a pack." };
+      if (!Number.isInteger(teamSize) || teamSize < 2 || teamSize > 4) {
+        return { refusal: "Choose a team size of 2, 3 or 4." };
       }
       if (!summary.trim() || summary.length > 280) {
         return { refusal: "Add a short note of 1 to 280 characters." };
       }
       return {
-        "Calls": calls.join(", "),
+        "Call": "Open Agentic Web Challenge (deadline Jan 11, 2027, 8:00 am PT)",
+        "Team size": String(teamSize),
         "Your note": summary,
         "Where it is saved": "This browser only (local storage for this demo)",
         "Sent to anyone": "No",

@@ -23,7 +23,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHECKER = path.join(ROOT, "reference/agentic-web/conformance/check_site.mjs");
 const SITES = [
   { name: "a", label: "Site A (student)", url: "http://127.0.0.1:8080/" },
-  { name: "b", label: "Site B (directory)", url: "http://localhost:8081/" },
+  { name: "b", label: "Site B (sample peer)", url: "http://localhost:8081/" },
 ];
 
 if (!existsSync(CHECKER)) {

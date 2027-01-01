@@ -26,7 +26,7 @@ if (!existsSync(builder)) {
 
 const jobs = [
   { label: "Site A (student)", cwd: ROOT, hocon: "student_agent.hocon", manifest: "agent-manifest.json" },
-  { label: "Site B (directory)", cwd: path.join(ROOT, "site-b"), hocon: "directory_agent.hocon", manifest: "agent-manifest.json" },
+  { label: "Site B (peer)", cwd: path.join(ROOT, "site-b"), hocon: "peer_agent.hocon", manifest: "agent-manifest.json" },
 ];
 
 for (const job of jobs) {

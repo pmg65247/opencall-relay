@@ -1,175 +1,155 @@
-/* OpenCall Directory — listing page. Reads the same data file as the agent. */
-const state = { data: null, query: "", theme: "all" };
+/* OpenCall Peer — sample peer page. Reads the same data file as the peer agent. */
+const state = { data: null };
 
 const $ = (selector) => document.querySelector(selector);
 
 function h(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
   for (const [key, value] of Object.entries(attrs || {})) {
-    if (key === "class") {
-      node.className = value;
-    } else if (key === "text") {
-      node.textContent = value;
-    } else if (key.startsWith("on") && typeof value === "function") {
-      node.addEventListener(key.slice(2).toLowerCase(), value);
-    } else if (value === true) {
-      node.setAttribute(key, "");
-    } else if (value === false || value == null) {
-      continue;
-    } else {
-      node.setAttribute(key, String(value));
-    }
+    if (key === "class") node.className = value;
+    else if (key === "text") node.textContent = value;
+    else if (key.startsWith("on") && typeof value === "function") node.addEventListener(key.slice(2).toLowerCase(), value);
+    else if (value === true) node.setAttribute(key, "");
+    else if (value === false || value == null) continue;
+    else node.setAttribute(key, String(value));
   }
   for (const child of children.flat(Infinity)) {
-    if (child == null || child === false) {
-      continue;
-    }
+    if (child == null || child === false) continue;
     node.append(child instanceof Node ? child : document.createTextNode(String(child)));
   }
   return node;
 }
 
-function todayLocal() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+function names(labels, ids) {
+  return (ids || []).map((id) => labels?.[id] || id);
 }
 
-function isOpen(call, today) {
-  return Date.parse(call.deadline) > Date.parse(`${today}T23:59:59`);
-}
+function renderPeer(data) {
+  const { peer, labels } = data;
+  const card = peer.card;
+  const cardRows = [
+    ["is_adult", card.is_adult ? "Yes" : "No"],
+    ["is_student", card.is_student ? "Yes" : "No"],
+    ["region", card.region],
+    ["work_modes", card.work_modes.join(", ")],
+    ["themes", names(labels?.themes, card.themes).join(", ")],
+    ["brings", names(labels?.skills, card.brings).join(", ")],
+    ["needs", names(labels?.skills, card.needs).join(", ")],
+    ["role", labels?.roles?.[card.role] || card.role],
+    ["weekly_hours", `${card.weekly_hours} focus hours a week`],
+    ["team_size", `${card.team_size} people`],
+  ];
 
-function matchesFilter(call, themeLabels) {
-  if (state.theme !== "all" && !call.themes.includes(state.theme)) {
-    return false;
-  }
-  const query = state.query.trim().toLowerCase();
-  if (!query) {
-    return true;
-  }
-  const haystack = [
-    call.name,
-    call.organizer,
-    call.summary,
-    call.prize,
-    call.tools_note,
-    call.eligibility.note,
-    ...call.themes.map((theme) => themeLabels[theme] || theme),
-    ...call.tools_required,
-    ...call.submission,
-  ].join(" ").toLowerCase();
-  return query.split(/\s+/).every((word) => haystack.includes(word));
-}
-
-function themeBadges(call, labels) {
-  return h("div", { class: "badge-row" }, call.themes.map((theme) =>
-    h("span", { class: "pill pill-theme" }, labels[theme] || theme),
-  ));
-}
-
-function callCard(call, data, today) {
-  const labels = data.theme_labels || {};
-  const open = isOpen(call, today);
-  const team = call.eligibility.team_max;
-  const teamText = Number.isFinite(team) ? `Teams up to ${team}` : "Team limit not stated";
-  const travelClass = call.travel_support === "none" ? "pill-plain" : "pill-travel";
-
-  const top = h("div", { class: "call-top" },
-    h("div", {},
-      h("p", { class: "call-organizer" }, call.organizer),
-      h("h3", { class: "call-name" }, call.name),
+  $("#peer-card").replaceChildren(
+    h("article", { class: "peer-card" },
+      h("div", { class: "peer-card-head" },
+        h("div", {},
+          h("p", { class: "call-organizer" }, "Sample peer work card"),
+          h("h3", { class: "call-name" }, peer.display_name),
+        ),
+        h("span", { class: "pill pill-sample" }, "Sample · not a real student"),
+      ),
+      h("p", { class: "sample-banner" }, peer.note),
+      h("dl", { class: "peer-facts" }, cardRows.map(([key, value]) =>
+        h("div", {}, h("dt", {}, h("code", {}, key)), h("dd", {}, value)))),
+      h("p", { class: "result-note" }, `Data file: data/peer.json · schema ${data.schema} · checked ${data.checked_on} · label ${peer.label}`),
     ),
-    h("div", { class: "call-badges" },
-      h("span", { class: `pill ${open ? "pill-open" : "pill-closed"}` }, open ? "Open now" : "Closed"),
-      h("span", { class: "pill pill-format" }, call.format === "online" ? "Online" : call.format === "hybrid" ? "Hybrid" : "In person"),
+    h("aside", { class: "peer-card peer-side" },
+      h("h3", {}, "Standing rules this agent applies"),
+      h("ul", { class: "plain-list" },
+        h("li", {}, `Adults only: ${peer.is_adult ? "yes" : "no"}`),
+        h("li", {}, `Current students only: ${peer.students_only ? "yes" : "no"}`),
+        h("li", {}, `Accepts work modes: ${peer.accepts_modes.join(", ")}`),
+        h("li", {}, `Minimum focus hours a week: ${peer.min_hours}`),
+        h("li", {}, `Team size limit: ${peer.team_max}`),
+        h("li", {}, `Roles wanted: ${names(labels?.roles, peer.roles_wanted).join(", ")}`),
+      ),
+      h("p", { class: "result-note" }, "The agent applies these rules to every offer. It returns a counter-offer and open items; it never shares a name or contact detail."),
     ),
   );
-  const summary = h("p", { class: "call-summary" }, call.summary);
-  const keyFacts = h("dl", { class: "key-facts" },
-    h("div", {}, h("dt", {}, "Deadline"), h("dd", {}, call.deadline_label)),
-    h("div", {}, h("dt", {}, "Prize"), h("dd", {}, call.prize)),
-    h("div", {}, h("dt", {}, "Eligibility"), h("dd", {}, `${call.eligibility.min_age ? `${call.eligibility.min_age}+` : "Age not verified"} · ${teamText}`)),
-    h("div", {}, h("dt", {}, "Travel"), h("dd", {}, call.travel_note)),
-  );
-  const body = h("div", { class: "call-body" },
-    h("div", { class: "call-col" },
-      h("h4", {}, "Who can enter"),
-      h("p", {}, call.eligibility.note),
-      h("h4", {}, "Format"),
-      h("p", {}, call.format_note),
-      h("h4", {}, "Themes"),
-      themeBadges(call, labels),
-      h("h4", {}, "Required tools"),
-      h("p", {}, call.tools_note),
-      h("h4", {}, "Good to know"),
-      h("p", {}, call.notes),
+
+  $("#peer-rules").replaceChildren(
+    h("div", { class: "rules-panel-inner" },
+      h("h3", {}, "What this page does and does not do"),
+      h("div", { class: "counter-grid" },
+        h("section", { class: "counter-block" },
+          h("h4", {}, "It does"),
+          h("ul", { class: "plain-list" },
+            h("li", {}, "Read a 10-field work card from a student page."),
+            h("li", {}, "Check age, student status, work mode and deadline as hard limits."),
+            h("li", {}, "Score theme, complement, hours, role and team-size fit out of 100."),
+            h("li", {}, "Return a counter-offer with roles, hours and draft milestones."),
+          ),
+        ),
+        h("section", { class: "counter-block" },
+          h("h4", {}, "It does not"),
+          h("ul", { class: "plain-list" },
+            h("li", {}, "Contact the sample peer owner or share contact details."),
+            h("li", {}, "Confirm for a real person or book a meeting."),
+            h("li", {}, "Submit to the organizer, pay a fee or send email."),
+            h("li", {}, "Keep or return private fields from the card."),
+          ),
+        ),
+      ),
     ),
-    h("div", { class: "call-col" },
-      h("h4", {}, "What to submit"),
+  );
+}
+
+function renderCall(data) {
+  const { call } = data;
+  $("#call-card").replaceChildren(
+    h("article", { class: "call-card" },
+      h("div", { class: "call-top" },
+        h("div", {},
+          h("p", { class: "call-organizer" }, call.organizer),
+          h("h3", { class: "call-name" }, call.name),
+        ),
+        h("div", { class: "call-badges" },
+          h("span", { class: "pill pill-open" }, "Target call"),
+          h("span", { class: "pill pill-format" }, "Online"),
+        ),
+      ),
+      h("dl", { class: "key-facts" },
+        h("div", {}, h("dt", {}, "Deadline"), h("dd", {}, call.deadline_label)),
+        h("div", {}, h("dt", {}, "Checked"), h("dd", {}, `${call.verified_on} · ${call.confidence} confidence`)),
+        h("div", {}, h("dt", {}, "Entry"), h("dd", {}, "Student team pact demo")),
+      ),
+      h("h4", {}, "What the call asks you to submit"),
       h("ul", { class: "submit-list" }, call.submission.map((item) => h("li", {}, item))),
-      h("h4", {}, "Fit and effort"),
-      h("p", {}, `OpenCall Relay effort estimate: about ${call.effort_hours} focused hours (${call.effort}). Theme count: ${call.themes.length}.`),
-      call.id === "future-agi-hacks" ? h("p", { class: "deadline-alert" }, "Registration closes Dec 31, 2026, before the Jan 7 project deadline.") : null,
+      h("p", { class: "result-note" }, call.note),
+      h("div", { class: "call-foot" },
+        h("a", { href: call.url, target: "_blank", rel: "noopener" }, "Official page ↗"),
+        h("a", { href: call.rules_url, target: "_blank", rel: "noopener" }, "Official rules ↗"),
+      ),
     ),
   );
-  const foot = h("div", { class: "call-foot" },
-    h("a", { href: call.url, target: "_blank", rel: "noopener" }, "Official page ↗"),
-    h("a", { href: call.rules_url, target: "_blank", rel: "noopener" }, "Rules / source ↗"),
-    h("span", { class: "checked" }, `Checked ${call.verified_on} · ${call.confidence} confidence`),
-  );
-  return h("article", { class: "call-card", id: call.id },
-    top, summary, keyFacts, body, foot,
-  );
-}
-
-function renderCalls() {
-  const list = $("#calls-list");
-  const count = $("#filter-count");
-  if (!state.data) {
-    return;
-  }
-  const today = todayLocal() > "2027-02-01" ? "2026-12-25" : todayLocal();
-  const labels = state.data.theme_labels || {};
-  const filtered = state.data.calls.filter((call) => matchesFilter(call, labels));
-  count.textContent = `${filtered.length} of ${state.data.calls.length} calls · checked ${state.data.checked_on}`;
-  if (filtered.length === 0) {
-    list.replaceChildren(h("div", { class: "loading-card" },
-      h("strong", {}, "No calls match that filter."),
-      h("p", {}, "Try a shorter search or choose All themes."),
-    ));
-    return;
-  }
-  list.replaceChildren(...filtered.map((call) => callCard(call, state.data, today)));
 }
 
 async function init() {
   const studentUrl = window.OPENCALL_CONFIG?.studentUrl || "https://pmg65247.github.io/opencall-relay/";
   $("#student-link").href = studentUrl;
   try {
-    const response = await fetch("./data/calls.json", { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
+    const response = await fetch("./data/peer.json", { cache: "no-store" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!data || data.schema !== "teampact-peer/1" || !data.peer || !data.call) {
+      throw new Error("The data file has no peer card or target call.");
     }
-    state.data = await response.json();
-    if (!state.data || !Array.isArray(state.data.calls)) {
-      throw new Error("The data file has no calls list.");
-    }
-    renderCalls();
+    state.data = data;
+    $("#peer-status").textContent = "Sample peer page. This is not a real student. Data checked " + data.checked_on + ".";
+    renderPeer(data);
+    renderCall(data);
   } catch (error) {
-    $("#filter-count").textContent = "Data did not load";
-    $("#calls-list").replaceChildren(h("div", { class: "loading-card is-error" },
-      h("strong", {}, "The call listings could not load."),
-      h("p", {}, `The page tried to read data/calls.json and got: ${error.message}. Refresh the page or open the raw data file directly.`),
+    $("#peer-status").textContent = "The sample peer data did not load.";
+    $("#peer-card").replaceChildren(h("div", { class: "loading-card is-error" },
+      h("strong", {}, "The peer data could not load."),
+      h("p", {}, `The page tried to read data/peer.json and got: ${error.message}. Refresh the page or open the raw data file directly.`),
     ));
-    return;
+    $("#call-card").replaceChildren(h("div", { class: "loading-card is-error" },
+      h("strong", {}, "The target call could not load."),
+      h("p", {}, "Refresh the page to try again."),
+    ));
   }
-  $("#call-search").addEventListener("input", (event) => {
-    state.query = event.target.value;
-    renderCalls();
-  });
-  $("#theme-filter").addEventListener("change", (event) => {
-    state.theme = event.target.value;
-    renderCalls();
-  });
 }
 
 if (document.readyState === "loading") {

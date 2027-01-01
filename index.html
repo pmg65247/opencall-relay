@@ -3,9 +3,9 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="OpenCall Relay: a student portfolio agent and an open-call directory agent find and negotiate the right opportunities across two websites, with consent before contact.">
+    <meta name="description" content="OpenCall Relay: two student pages negotiate a Team Pact before names or contact details are shared. A student work card crosses to one peer agent after consent.">
     <meta name="theme-color" content="#f4f1e8">
-    <title>OpenCall Relay — Student site</title>
+    <title>OpenCall Relay — Team Pact</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./widget/opencall-relay-consent.css">
     <link rel="stylesheet" href="./assistant.css">
@@ -27,60 +27,60 @@
           <a href="#relay">Relay Console</a>
           <a href="#how">How it works</a>
           <a href="#assistant-section">Ask this site</a>
-          <a class="nav-out" href="https://pmg65247.github.io/opencall-directory/" id="directory-link">Directory site <span aria-hidden="true">↗</span></a>
+          <a class="nav-out" href="https://pmg65247.github.io/opencall-directory/" id="peer-link">Peer page <span aria-hidden="true">↗</span></a>
         </nav>
-        <span class="site-tag">Student site · A</span>
+        <span class="site-tag">Student page · A</span>
       </div>
     </header>
 
     <main>
       <section class="hero wrap" aria-labelledby="hero-title">
         <div class="hero-copy">
-          <p class="eyebrow"><span class="eyebrow-dot"></span> An open-call agent for students</p>
-          <h1 id="hero-title">Find the call that fits.<br><span class="marker">Share only what matters.</span></h1>
-          <p class="lead">Your student agent reads a public directory of real open calls. The directory agent checks fit, flags conflicts, and drafts a short pitch outline. You approve before contact and before any pack is built.</p>
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Team Pact · for student teams</p>
+          <h1 id="hero-title">Two student pages.<br><span class="marker">One team pact.</span></h1>
+          <p class="lead">Your page asks one labeled sample peer page for a teammate. The two agents compare a 10-field work card, settle team size, roles and hours, and draft a pact before any name or contact detail is shared.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#relay">Open the Relay Console</a>
-            <a class="button button-quiet" href="#how">See how the two sites talk</a>
+            <a class="button button-quiet" href="#how">See the message flow</a>
           </div>
           <ul class="hero-facts" aria-label="Key facts">
             <li><strong>No API key needed</strong> for the Relay Console</li>
-            <li><strong>Consent first</strong> before a single request</li>
-            <li><strong>Nothing posted</strong> to any organizer</li>
+            <li><strong>Consent first</strong> before each cross-site ask</li>
+            <li><strong>Nothing submitted</strong> to the organizer</li>
           </ul>
         </div>
 
         <aside class="hero-diagram" aria-label="Two agents on two sites">
           <div class="diagram-top">
-            <span class="diagram-label">The relay, in one picture</span>
+            <span class="diagram-label">The pact, in one picture</span>
             <span class="diagram-live"><span></span> public files</span>
           </div>
           <div class="hop hop-a">
             <span class="hop-side">A</span>
             <div>
               <strong>Student agent</strong>
-              <small>this site · keeps your hard limits</small>
+              <small>this site · keeps your contact details</small>
             </div>
             <span class="hop-state">ready</span>
           </div>
           <div class="hop-wire" aria-hidden="true">
-            <span>GET manifest, agent code, calls data</span>
+            <span>consent → GET manifest, module, peer card</span>
             <i></i>
-            <span>fit score · conflicts · pitch outline</span>
+            <span>hello → ready · offer → counter</span>
           </div>
           <div class="hop hop-b">
             <span class="hop-side">B</span>
             <div>
-              <strong>Directory agent</strong>
-              <small>separate site · reads a minimal student card</small>
+              <strong>Sample peer agent</strong>
+              <small>labeled sample page · not a real student</small>
             </div>
-            <span class="hop-state">ready</span>
+            <span class="hop-state">sample</span>
           </div>
           <div class="diagram-foot">
             <span class="mini-label">Only shared with B</span>
-            <code>age band · region · themes · team · hours · stack</code>
+            <code>is_adult · is_student · region · work_modes · themes · brings · needs · role · weekly_hours · team_size</code>
             <span class="mini-label">Never in the card</span>
-            <code>name · school · email · GitHub · API keys</code>
+            <code>name · school · email · GitHub · Discord · API keys</code>
           </div>
         </aside>
       </section>
@@ -91,7 +91,7 @@
             <p class="eyebrow"><span class="eyebrow-dot"></span> Live demo</p>
             <h2 id="relay-title">Relay Console</h2>
           </div>
-          <p class="section-note">Start with the card on the left. Nothing is fetched until you approve the consent card on the right.</p>
+          <p class="section-note">Start with the work card on the left. Nothing is fetched until you approve the first consent card on the right.</p>
         </div>
 
         <div class="console-grid">
@@ -99,8 +99,8 @@
             <div class="panel-head">
               <span class="panel-number">01</span>
               <div>
-                <h3>Your student card</h3>
-                <p>Pick what you want. The card below is the only student data that leaves this site.</p>
+                <h3>Your work card</h3>
+                <p>Pick what you want. These 10 fields are the only student data that leaves this site.</p>
               </div>
             </div>
 
@@ -108,23 +108,62 @@
               <legend>Preferred themes <small>pick any</small></legend>
               <div class="check-grid">
                 <label class="check"><input type="checkbox" name="theme" value="ai-agents" checked><span>AI agents</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="voice" checked><span>Voice AI</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="dev-tools" checked><span>Developer tools</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="science" checked><span>Science</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="web"><span>Open web</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="gaming"><span>Games &amp; esports</span></label>
-                <label class="check"><input type="checkbox" name="theme" value="data"><span>Live data</span></label>
+                <label class="check"><input type="checkbox" name="theme" value="web" checked><span>Open web</span></label>
+                <label class="check"><input type="checkbox" name="theme" value="voice"><span>Voice AI</span></label>
+                <label class="check"><input type="checkbox" name="theme" value="dev-tools"><span>Developer tools</span></label>
+                <label class="check"><input type="checkbox" name="theme" value="science"><span>Science</span></label>
                 <label class="check"><input type="checkbox" name="theme" value="social-good"><span>Social good</span></label>
               </div>
             </fieldset>
 
-            <div class="field-row">
+            <fieldset class="field-group">
+              <legend>What you bring <small>skills you can do now</small></legend>
+              <div class="chip-checks">
+                <label class="check"><input type="checkbox" name="bring" value="javascript" checked><span>JavaScript</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="python" checked><span>Python</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="github-pages" checked><span>GitHub Pages</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="agents" checked><span>AI agents</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="design"><span>Design</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="research"><span>Research</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="video"><span>Video</span></label>
+                <label class="check"><input type="checkbox" name="bring" value="writing"><span>Writing</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset class="field-group">
+              <legend>What you need <small>skills you want a teammate to bring</small></legend>
+              <div class="chip-checks">
+                <label class="check"><input type="checkbox" name="need" value="design" checked><span>Design</span></label>
+                <label class="check"><input type="checkbox" name="need" value="research" checked><span>Research</span></label>
+                <label class="check"><input type="checkbox" name="need" value="video" checked><span>Video</span></label>
+                <label class="check"><input type="checkbox" name="need" value="javascript"><span>JavaScript</span></label>
+                <label class="check"><input type="checkbox" name="need" value="python"><span>Python</span></label>
+                <label class="check"><input type="checkbox" name="need" value="agents"><span>AI agents</span></label>
+                <label class="check"><input type="checkbox" name="need" value="writing"><span>Writing</span></label>
+                <label class="check"><input type="checkbox" name="need" value="presentation"><span>Presentation</span></label>
+              </div>
+            </fieldset>
+
+            <div class="field-row three-col">
+              <label class="field">
+                <span>Your main role</span>
+                <select id="role" name="role">
+                  <option value="builder" selected>Builder</option>
+                  <option value="designer">Designer</option>
+                  <option value="researcher">Researcher</option>
+                  <option value="presenter">Presenter</option>
+                  <option value="data">Data</option>
+                  <option value="generalist">Generalist</option>
+                </select>
+              </label>
               <label class="field">
                 <span>Team size you want</span>
                 <select id="team-size" name="teamSize">
-                  <option value="1">Solo (1)</option>
-                  <option value="4" selected>Small team (up to 4)</option>
-                  <option value="5">Team of 5</option>
+                  <option value="2">2 people</option>
+                  <option value="3">3 people</option>
+                  <option value="4" selected>4 people</option>
+                  <option value="5">5 people</option>
+                  <option value="6">6 people</option>
                 </select>
               </label>
               <label class="field">
@@ -132,29 +171,6 @@
                 <input id="weekly-hours" name="weeklyHours" type="number" min="1" max="40" step="1" value="15" inputmode="numeric">
               </label>
             </div>
-
-            <fieldset class="field-group">
-              <legend>Your stack <small>used to spot tool conflicts</small></legend>
-              <div class="chip-checks">
-                <label class="check"><input type="checkbox" name="stack" value="javascript" checked><span>JavaScript</span></label>
-                <label class="check"><input type="checkbox" name="stack" value="python" checked><span>Python</span></label>
-                <label class="check"><input type="checkbox" name="stack" value="github-pages" checked><span>GitHub Pages</span></label>
-              </div>
-              <details class="toolbox">
-                <summary>I already use one of these required tools</summary>
-                <div class="chip-checks">
-                  <label class="check"><input type="checkbox" name="stack" value="aws-amplify"><span>AWS Amplify</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="aws-agent-toolkit"><span>AWS Agent Toolkit</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="twilio"><span>Twilio</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="jetbrains"><span>JetBrains</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="pico-sdk"><span>PICO SDK</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="future-agi"><span>Future AGI</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="callin-io"><span>Callin.io</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="mindcase-api"><span>Mindcase API</span></label>
-                  <label class="check"><input type="checkbox" name="stack" value="x-posting"><span>I post on X</span></label>
-                </div>
-              </details>
-            </fieldset>
 
             <div class="field-row">
               <label class="field">
@@ -165,15 +181,15 @@
                 <span>Quick dates</span>
                 <div class="quick-dates">
                   <button type="button" class="mini-button" id="date-today">Today</button>
-                  <button type="button" class="mini-button" id="date-stress">Jan 5 test</button>
+                  <button type="button" class="mini-button" id="date-stress">Jan 7 test</button>
                 </div>
               </div>
             </div>
-            <p class="field-help" id="date-help">The planning date is used to count days left. It is not sent as your birthday or any personal date.</p>
+            <p class="field-help" id="date-help">The planning date counts the days left before the call closes. It is not sent as your birthday or any personal date.</p>
 
             <label class="field">
-              <span>Directory site URL</span>
-              <input id="directory-url" name="directoryUrl" type="url" spellcheck="false" required>
+              <span>Peer page URL</span>
+              <input id="peer-url" name="peerUrl" type="url" spellcheck="false" required>
             </label>
             <p class="field-help">For local checks, keep Site A on <code>127.0.0.1:8080</code> and Site B on <code>localhost:8081</code>. Those are two different origins.</p>
 
@@ -181,41 +197,41 @@
               <h4>This is the card</h4>
               <span>exact payload, nothing hidden</span>
             </div>
-            <pre class="json-preview" id="card-preview" tabindex="0" aria-label="Student card JSON"></pre>
+            <pre class="json-preview" id="card-preview" tabindex="0" aria-label="Student work card JSON"></pre>
 
             <div class="constraints-box">
               <h4>Hard limits that stay on your side</h4>
               <ul id="constraints-list" class="constraint-list"></ul>
-              <p>They are checked here, and the card only carries the answers the directory needs.</p>
+              <p>They are checked here, and the card only carries the answers the peer page needs. No age field beyond the adult yes/no is sent.</p>
             </div>
 
             <div class="form-actions">
-              <button class="button button-primary" id="start-lookup" type="submit">Start lookup</button>
-              <button class="button button-quiet" id="reset-lookup" type="button">Reset</button>
+              <button class="button button-primary" id="start-pact" type="submit">Ask the peer page</button>
+              <button class="button button-quiet" id="reset-pact" type="button">Reset</button>
             </div>
-            <p class="form-foot">Demo persona: Pushpit Maggo, a first-year student at UNC. No email, exact address, or key is collected on this page.</p>
+            <p class="form-foot">Example card: Pushpit Maggo, a first-year student at UNC, built into this demo. The peer page is a labeled sample, not a real student. No email, exact address, or key is collected on this page.</p>
           </form>
 
-          <div class="panel flow-panel" aria-label="Lookup and results">
-            <ol class="stepper" id="stepper" aria-label="Lookup steps">
+          <div class="panel flow-panel" aria-label="Team pact flow and results">
+            <ol class="stepper" id="stepper" aria-label="Pact steps">
               <li data-step="1" class="active"><span>1</span>Consent</li>
-              <li data-step="2"><span>2</span>Directory</li>
-              <li data-step="3"><span>3</span>Matches</li>
-              <li data-step="4"><span>4</span>Pitch pack</li>
+              <li data-step="2"><span>2</span>Peer files</li>
+              <li data-step="3"><span>3</span>Counter-offer</li>
+              <li data-step="4"><span>4</span>Local pact</li>
             </ol>
 
             <div id="status-area" class="status-area" role="status" aria-live="polite">
               <span class="status-dot"></span>
-              <span id="status-text">Ready. Build your card, then start a lookup.</span>
+              <span id="status-text">Ready. Build your card, then ask the peer page.</span>
             </div>
 
             <div id="consent-area" class="consent-area">
               <div class="empty-state">
                 <span class="empty-kicker">Waiting for you</span>
-                <h3>Start with a lookup</h3>
-                <p>First you will see a consent card. It names the directory site and lists every field that will be shared. If you decline, no request is made.</p>
+                <h3>Start with an ask</h3>
+                <p>First you will see a consent card. It names the peer site and lists every field that will be shared. If you decline, no request is made.</p>
                 <div class="empty-route" aria-hidden="true">
-                  <span>Your card</span><i>→</i><span>Consent</span><i>→</i><span>Directory</span><i>→</i><span>Matches</span>
+                  <span>Your card</span><i>→</i><span>Consent</span><i>→</i><span>Counter</span><i>→</i><span>Pact</span>
                 </div>
               </div>
             </div>
@@ -223,45 +239,37 @@
             <div id="results-area" hidden>
               <div class="results-head">
                 <div>
-                  <p class="mini-label">Directory agent replied</p>
-                  <h3 id="results-title">Calls that fit your card</h3>
+                  <p class="mini-label">Peer agent replied</p>
+                  <h3 id="results-title">Counter-offer from the sample peer</h3>
                   <p id="results-summary" class="results-summary"></p>
                 </div>
-                <button type="button" class="mini-button" id="new-lookup">New lookup</button>
+                <button type="button" class="mini-button" id="new-ask">New ask</button>
               </div>
-              <div id="match-list" class="match-list"></div>
-              <details class="more-box" id="more-box" hidden>
-                <summary id="more-summary">More eligible calls</summary>
-                <div id="more-list" class="more-list"></div>
-              </details>
-              <details class="excluded-box" id="excluded-box" hidden>
-                <summary id="excluded-summary">Left out and why</summary>
-                <div id="excluded-list" class="excluded-list"></div>
-              </details>
-              <div class="shortlist-bar" id="shortlist-bar">
+              <div id="counter-card" class="counter-card"></div>
+              <div class="shortlist-bar" id="review-bar">
                 <div>
-                  <strong id="shortlist-count">3 calls selected</strong>
-                  <span>Choose up to 3 for a pitch pack.</span>
+                  <strong>Next: a second consent card</strong>
+                  <span>Your approval sends one commit message and builds a local draft. No contact details are shared.</span>
                 </div>
-                <button type="button" class="button button-primary" id="review-shortlist">Review shortlist &amp; pitch pack</button>
+                <button type="button" class="button button-primary" id="review-pact">Review the pact draft</button>
               </div>
             </div>
 
-            <div id="pack-area" hidden>
-              <div id="pack-consent" class="pack-consent"></div>
-              <div id="pack-output" hidden>
+            <div id="pact-area" hidden>
+              <div id="pact-consent" class="pack-consent"></div>
+              <div id="pact-output" hidden>
                 <div class="pack-head">
                   <div>
                     <p class="mini-label">Built after your approval</p>
-                    <h3>Your pitch pack is ready</h3>
+                    <h3>Your team pact draft is ready</h3>
                   </div>
                   <div class="pack-actions">
-                    <button type="button" class="mini-button" id="copy-pack">Copy Markdown</button>
-                    <button type="button" class="mini-button" id="download-pack">Download .md</button>
+                    <button type="button" class="mini-button" id="copy-pact">Copy Markdown</button>
+                    <button type="button" class="mini-button" id="download-pact">Download .md</button>
                   </div>
                 </div>
-                <p class="pack-note" id="pack-note"></p>
-                <pre class="pack-pre" id="pack-pre" tabindex="0" aria-label="Pitch pack Markdown"></pre>
+                <p class="pack-note" id="pact-note"></p>
+                <pre class="pack-pre" id="pact-pre" tabindex="0" aria-label="Team pact Markdown"></pre>
               </div>
             </div>
           </div>
@@ -272,22 +280,22 @@
             <div class="lower-head">
               <div>
                 <p class="eyebrow"><span class="eyebrow-dot"></span> Over HTTP, in the open</p>
-                <h3>Raw public manifests</h3>
+                <h3>Raw public files</h3>
               </div>
-              <span class="lower-hint">Fetched fresh on each lookup</span>
+              <span class="lower-hint">Fetched fresh on each ask</span>
             </div>
-            <div id="raw-directory-manifest" class="raw-slot"></div>
+            <div id="raw-peer-manifest" class="raw-slot"></div>
             <div id="raw-student-manifest" class="raw-slot"></div>
             <details class="raw-network" id="raw-network">
               <summary>Raw network files (spec-shaped, resolved JSON)</summary>
               <div class="raw-network-grid">
                 <div>
-                  <h4>Site B · directory_agent.network.json</h4>
-                  <pre id="raw-directory-network" tabindex="0">Waiting for a lookup...</pre>
+                  <h4>Site B · peer_agent.network.json</h4>
+                  <pre id="raw-peer-network" tabindex="0">Waiting for an ask...</pre>
                 </div>
                 <div>
                   <h4>Site A · student_agent.network.json</h4>
-                  <pre id="raw-student-network" tabindex="0">Waiting for a lookup...</pre>
+                  <pre id="raw-student-network" tabindex="0">Waiting for an ask...</pre>
                 </div>
               </div>
             </details>
@@ -311,7 +319,7 @@
               <span><i class="dot dot-ok"></i>Your choice</span>
             </div>
             <ol id="live-log" class="live-log" aria-live="off" tabindex="0" aria-label="Live cross-site log"></ol>
-            <p class="log-foot">Messages move inside this browser tab. The agent module and data come over HTTP from the directory's origin, after your consent. No server is needed and no API key is used.</p>
+            <p class="log-foot">Messages move inside this browser tab. The peer agent module and data come over HTTP from the peer page's origin, after your consent. No server is needed and no API key is used.</p>
           </aside>
         </div>
       </section>
@@ -321,39 +329,39 @@
           <div class="section-head">
             <div>
               <p class="eyebrow"><span class="eyebrow-dot"></span> Under the hood</p>
-              <h2 id="how-title">Two websites. One clear conversation.</h2>
+              <h2 id="how-title">Two websites. One clear negotiation.</h2>
             </div>
             <p class="section-note">OpenCall Relay follows the Open Agentic Web MVP spec: public files, browser runtime, peer loading after consent, and an optional BYOK chat.</p>
           </div>
           <ol class="how-grid">
             <li class="how-card">
               <span class="how-num">1</span>
-              <h3>Ask first</h3>
-              <p>You approve a consent card before Site A contacts Site B. The card names the origin and lists the exact shared fields. Decline sends nothing.</p>
+              <h3>Approve the ask</h3>
+              <p>The first consent card names the peer origin and lists all 10 shared fields. Names, school, email, handles and keys are listed as staying local. Decline sends nothing.</p>
               <code>consent → fetch</code>
             </li>
             <li class="how-card">
               <span class="how-num">2</span>
-              <h3>Read public files</h3>
-              <p>Site A fetches <code>agent-manifest.json</code>, the declared network file, the directory agent module, and the calls data over HTTP with CORS.</p>
+              <h3>Read peer files</h3>
+              <p>Site A fetches the peer's <code>agent-manifest.json</code>, the declared network, the peer agent module, and <code>peer.json</code> over HTTP with CORS.</p>
               <code>GET /agent-manifest.json</code>
             </li>
             <li class="how-card">
               <span class="how-num">3</span>
-              <h3>Let the agents talk</h3>
-              <p>The directory agent reads only 10 allowed fields from your card. It checks eligibility, scores fit, lists conflicts, and returns a pitch outline per call.</p>
-              <code>hello → search → negotiate</code>
+              <h3>Offer, then counter</h3>
+              <p>The peer agent reads only the 10 fields, applies the rules its page publishes, scores fit, lists conflicts, and returns a counter-offer. With the default card, team size 4 meets a peer limit of 3 and the counter proposes 3.</p>
+              <code>hello → ready · offer → counter</code>
             </li>
             <li class="how-card">
               <span class="how-num">4</span>
-              <h3>Approve the pack</h3>
-              <p>You choose up to three calls. A second consent card explains that the pack stays on this device. Nothing is emailed, posted, or submitted.</p>
-              <code>local .md pack</code>
+              <h3>Approve the local pact</h3>
+              <p>A second consent card explains the draft. On approval, the peer returns a pact and this browser writes the Markdown. Nothing is emailed, posted, or submitted.</p>
+              <code>commit → pact → local .md</code>
             </li>
           </ol>
           <div class="truth-note">
             <strong>What is real here?</strong>
-            The HTTP reads are real cross-origin fetches. The messages run in your browser because Site B is static, as the spec's peer-loading model intends. The directory agent code is fetched from Site B, not copied into Site A. The fit scores use deterministic rules, so the demo works with no key. Add a key below to use the optional model-backed agent network.
+            The HTTP reads are real cross-origin fetches. The peer agent code is fetched from Site B, not copied into Site A. The peer page is a labeled sample, not a real student; its agent applies standing rules and cannot confirm for a human. Pushpit Maggo is the only real user in this demo. A real teammate page must be swapped in, and that person must confirm on their own page, before contact details are shared. The optional model-backed chat below uses your own key; the Relay Console needs no key.
           </div>
         </div>
       </section>
@@ -367,7 +375,7 @@
           <p class="section-note">This is the spec-shaped agent network from <code>student_agent.network.json</code>. It is optional: the Relay Console above needs no key.</p>
         </div>
         <div id="assistant" class="assistant">
-          <p class="assistant-intro">Ask about the demo student card, or lock a local application pack for calls you name. The assistant can read the page facts and store a session pack in this browser. It cannot send email, post to organizers, or see your API key in the chat.</p>
+          <p class="assistant-intro">Ask about the demo work card, or lock a local team pact draft for the Open Agentic Web Challenge. The assistant can read the page facts and store a session draft in this browser. It cannot send email, post to organizers, or see your API key in the chat.</p>
           <p class="assistant-note">Your messages and the page facts this assistant reads go to the LLM provider you choose below. The browser asks you to confirm before an irreversible local action. Nothing is sent to a third-party site by this chat.</p>
           <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the Relay Console.</p>
           <div id="agent-app">
@@ -386,7 +394,7 @@
       <div class="wrap footer-row">
         <div>
           <span class="brand-text small">OpenCall <em>Relay</em></span>
-          <p>A fresh build for the Cognizant Open Agentic Web Challenge. MIT licensed. Public calls checked December 25, 2026; confirm every fact on the official page.</p>
+          <p>A Team Pact build for the Cognizant Open Agentic Web Challenge. MIT licensed. Target call facts checked December 25, 2026; confirm every fact on the official page. The peer page is sample data, not a real student.</p>
         </div>
         <div class="footer-links">
           <a href="./agent-manifest.json">This site's manifest</a>

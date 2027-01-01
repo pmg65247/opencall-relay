@@ -1,9 +1,7 @@
 // Site actions for the optional model-backed assistant on Site B.
-// The Relay Console on Site A uses relay/directory-agent.js directly; these actions
+// The Relay Console on Site A uses relay/peer-agent.js directly; these actions
 // let a visitor ask the same public data questions in a chat on this site.
-import { CALL_IDS } from "./data/call-ids.js";
-
-const REMINDERS_KEY = "opencall.directory.locked-reminders.v1";
+const NOTES_KEY = "opencall.peer.locked-notes.v1";
 let dataCache = null;
 
 function localDate() {
@@ -28,9 +26,9 @@ function storageSet(key, value) {
   }
 }
 
-function readReminders() {
+function readNotes() {
   try {
-    const parsed = JSON.parse(storageGet(REMINDERS_KEY) || "[]");
+    const parsed = JSON.parse(storageGet(NOTES_KEY) || "[]");
     return Array.isArray(parsed) ? parsed : [];
   } catch {
     return [];
@@ -41,13 +39,13 @@ async function loadData() {
   if (dataCache) {
     return dataCache;
   }
-  const response = await fetch("./data/calls.json", { cache: "no-store" });
+  const response = await fetch("./data/peer.json", { cache: "no-store" });
   if (!response.ok) {
-    throw new Error(`Directory data returned HTTP ${response.status}.`);
+    throw new Error(`Peer data returned HTTP ${response.status}.`);
   }
   const data = await response.json();
-  if (!data || !Array.isArray(data.calls)) {
-    throw new Error("Directory data has no calls list.");
+  if (!data || data.schema !== "teampact-peer/1" || !data.peer || !data.call) {
+    throw new Error("Peer data has no peer card or target call.");
   }
   dataCache = data;
   return data;
@@ -56,13 +54,13 @@ async function loadData() {
 class SiteActions {
   static registerActions(actions) {
     actions.register(SiteActions.readStateAction());
-    actions.register(SiteActions.lockReminderAction());
+    actions.register(SiteActions.lockNoteAction());
   }
 
   static readStateAction() {
     return {
-      name: "read_directory_state",
-      description: "Read all ten open-call listings from the same data/calls.json file the page uses: deadline, prize, eligibility, format, travel, themes, required tools, submission asks, official links, and the checked date. Also returns reminders already locked in this browser and today's date. Call it before answering any question about a call, and before locking a reminder. Changes nothing.",
+      name: "read_peer_state",
+      description: "Read the sample peer work card, the standing rules the peer agent applies, the real target call facts, the labels used for themes and skills, notes already locked in this browser, and today's date. Call it before answering any question about the peer page or before locking a note. Changes nothing.",
       effect: "read",
       inputSchema: {
         type: "object",
@@ -76,100 +74,85 @@ class SiteActions {
   static async readState() {
     const data = await loadData();
     return {
-      source: "data/calls.json",
+      source: "data/peer.json",
+      schema: data.schema,
       checked_on: data.checked_on,
-      effort_note: data.effort_note,
+      sample_label: data.peer.label,
+      sample_note: data.peer.note,
+      peer_card: data.peer.card,
+      peer_rules: {
+        is_adult: data.peer.is_adult,
+        students_only: data.peer.students_only,
+        region: data.peer.region,
+        accepts_modes: data.peer.accepts_modes,
+        min_hours: data.peer.min_hours,
+        team_max: data.peer.team_max,
+        roles_wanted: data.peer.roles_wanted,
+      },
+      target_call: {
+        id: data.call.id,
+        name: data.call.name,
+        organizer: data.call.organizer,
+        deadline: data.call.deadline,
+        deadline_label: data.call.deadline_label,
+        url: data.call.url,
+        rules_url: data.call.rules_url,
+        submission: data.call.submission,
+        note: data.call.note,
+      },
+      labels: data.labels,
+      locked_notes: readNotes(),
       today: localDate(),
-      calls: data.calls.map((call) => ({
-        id: call.id,
-        name: call.name,
-        organizer: call.organizer,
-        summary: call.summary,
-        deadline: call.deadline,
-        deadline_label: call.deadline_label,
-        prize: call.prize,
-        prize_detail: call.prize_detail,
-        eligibility: call.eligibility,
-        format: call.format,
-        format_note: call.format_note,
-        travel_support: call.travel_support,
-        travel_note: call.travel_note,
-        themes: call.themes,
-        theme_labels: call.themes.map((theme) => data.theme_labels?.[theme] || theme),
-        tools_required: call.tools_required,
-        tools_note: call.tools_note,
-        submission: call.submission,
-        effort_hours: call.effort_hours,
-        official_url: call.url,
-        rules_url: call.rules_url,
-        confidence: call.confidence,
-        notes: call.notes,
-      })),
-      locked_reminders: readReminders(),
-      note: "Dates and rules can change. Always confirm on the official page. This site does not submit applications or contact organizers.",
+      note: "This is a sample peer page, not a real student. Dates and rules can change. Always confirm on the official page. This site does not contact anyone or submit anything.",
     };
   }
 
-  static lockReminderAction() {
+  static lockNoteAction() {
     return {
-      name: "lock_shortlist_reminder",
-      description: "Lock one real call ID and a short note into a local shortlist reminder in this browser. Call it only when the visitor asks to save, lock, or remember a call and has named it. First call website_read_directory_state and use its real call id. The browser asks the visitor to confirm. Nothing is emailed, posted, or submitted, and a locked reminder cannot be edited or removed from this page. Returns the receipt.",
+      name: "lock_peer_note",
+      description: "Lock a short note into local storage in this browser. Call it only when the visitor asks to save, lock, or remember a note about this peer page or the target call, and has given the note text. The browser asks the visitor to confirm. Nothing is emailed, posted, or submitted, and a locked note cannot be edited or removed from this page. Returns the receipt.",
       effect: "irreversible",
       inputSchema: {
         type: "object",
         additionalProperties: false,
-        required: ["callId", "note"],
+        required: ["note"],
         properties: {
-          callId: {
-            type: "string",
-            enum: [...CALL_IDS],
-            description: "A real call id from website_read_directory_state.",
-          },
           note: {
             type: "string",
             minLength: 1,
             maxLength: 240,
-            description: "A short reminder note from the visitor.",
+            description: "A short note from the visitor.",
           },
         },
       },
-      execute: SiteActions.lockReminder,
+      execute: SiteActions.lockNote,
     };
   }
 
-  static async lockReminder(args) {
-    const data = await loadData();
-    const callId = String(args?.callId || "");
+  static async lockNote(args) {
+    await loadData();
     const note = String(args?.note || "").trim();
-    const call = data.calls.find((item) => item.id === callId);
-    if (!call) {
-      return { ok: false, reason: `No call has the id ${callId}. Read website_read_directory_state again for real ids.` };
-    }
     if (!note || note.length > 240) {
-      return { ok: false, reason: "Add a short reminder of 1 to 240 characters." };
+      return { ok: false, reason: "Add a short note of 1 to 240 characters." };
     }
-    const existing = readReminders();
-    if (existing.some((item) => item.call_id === callId)) {
-      return { ok: false, reason: `${call.name} already has a locked reminder in this browser.` };
+    const existing = readNotes();
+    if (existing.some((item) => item.note === note)) {
+      return { ok: false, reason: "That note is already locked in this browser." };
     }
-    const reminder = {
-      reminder_id: `REM-${Date.now().toString(36).toUpperCase()}`,
-      call_id: callId,
-      call_name: call.name,
-      deadline_label: call.deadline_label,
-      official_url: call.url,
+    const item = {
+      note_id: `NOTE-${Date.now().toString(36).toUpperCase()}`,
       note,
       locked_at: new Date().toISOString(),
       where: "Stored only in this browser's local storage for this demo.",
       sent: false,
     };
-    const stored = storageSet(REMINDERS_KEY, JSON.stringify([...existing, reminder]));
+    const stored = storageSet(NOTES_KEY, JSON.stringify([...existing, item]));
     return {
       ok: true,
       locked: true,
-      reminder,
+      note_item: item,
       persisted: stored,
-      note: "Nothing was emailed, posted, or submitted. This reminder is locked in this browser only.",
+      note: "Nothing was emailed, posted, or submitted. This note is locked in this browser only.",
     };
   }
 }

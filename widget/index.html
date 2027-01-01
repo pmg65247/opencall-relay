@@ -64,24 +64,24 @@
           headingId: "relay-consent-title",
           step: "Demo",
           kicker: "Your permission",
-          title: "Let this student agent ask the directory?",
-          destination: "https://directory.example/",
-          purpose: "Read the directory's public files over HTTP and ask which open calls fit the card below.",
+          title: "Let my agent ask this peer page for a team pact?",
+          destination: "https://peer.example/",
+          purpose: "Read the peer page's public files over HTTP and send its agent my 10-field work card.",
           sharedFields: [
-            "Age band 18–19 (adult: yes)",
-            "Student: yes · Region: US-NC",
-            "Work modes: online, hybrid · Travel: funded only",
-            "Themes: AI agents, Voice AI, Developer tools, Science",
-            "Team size: 4 · Focus hours: 15 per week",
-            "Stack: JavaScript, Python, GitHub Pages",
+            "is_adult: yes · is_student: yes",
+            "region: US-NC · work_modes: online, hybrid",
+            "themes: AI agents, Open web",
+            "brings: JavaScript, Python, GitHub Pages, AI agents",
+            "needs: Design, Research, Video",
+            "role: Builder · weekly_hours: 15 · team_size: 4",
           ],
-          keptLocal: ["Name", "GitHub handle", "School", "Email", "API keys", "Messages to other sites"],
+          keptLocal: ["Name", "School", "Email", "GitHub handle", "Discord handle", "API keys", "Private notes"],
           note: "This demo sends nothing. In a real site, the caller acts only after you approve.",
-          approveLabel: "Approve this lookup",
+          approveLabel: "Allow this ask",
           declineLabel: "Not now",
         });
         result.textContent = choice === "allow"
-          ? "You approved. In a real site, the caller now fetches the directory's public files and asks its agent for matches."
+          ? "You approved. In a real site, the caller now fetches the peer page's public files and asks its agent for a counter-offer."
           : "You declined. No request was made and nothing was fetched.";
       }
 
@@ -92,14 +92,14 @@
         meta: "HTTP 200 · sample JSON",
         href: "../agent-manifest.json",
         raw: JSON.stringify({
-          brand: "Example directory",
+          brand: "Example peer page",
           relay_agent: {
-            protocol: "opencall-relay/1",
-            module: "./relay/directory-agent.js",
-            data: "./data/calls.json",
+            protocol: "teampact/1",
+            module: "./relay/peer-agent.js",
+            data: "./data/peer.json",
             transport: "peer-module-over-http",
           },
-          calls: 10,
+          networks: 1,
         }, null, 2),
       });
 

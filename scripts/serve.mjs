@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /**
- * Local two-origin server for OpenCall Relay.
+ * Local two-origin server for OpenCall Relay (Team Pact).
  *
  *   node scripts/serve.mjs
  *
  * Site A (the student site) is the project root on http://127.0.0.1:8080/.
- * Site B (the directory) is ./site-b on http://localhost:8081/.
+ * Site B (the sample peer page) is ./site-b on http://localhost:8081/.
  * The two host names make these real, separate origins in a browser.
  *
  * Static files only. Every response gets CORS headers, like GitHub Pages.
@@ -186,9 +186,9 @@ async function main() {
   await listen(serverB, options.bind, options.bPort);
   console.log("OpenCall Relay local sites are ready:");
   console.log(`  Site A (student):   http://${options.aHost}:${options.aPort}/`);
-  console.log(`  Site B (directory): http://${options.bHost}:${options.bPort}/`);
+  console.log(`  Site B (sample peer): http://${options.bHost}:${options.bPort}/`);
   console.log(`  Site A network URL: http://${options.aHost}:${options.aPort}/student_agent`);
-  console.log(`  Site B network URL: http://${options.bHost}:${options.bPort}/directory_agent`);
+  console.log(`  Site B network URL: http://${options.bHost}:${options.bPort}/peer_agent`);
   console.log("Press Ctrl+C to stop both.");
   const close = () => {
     serverA.close();

@@ -1,8 +1,8 @@
 {
   "name": "opencall-relay",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "OpenCall Relay: any static website can be a callable agent. Two static sites on separate origins negotiate in the browser, after a plain consent gate.",
+  "description": "OpenCall Relay: two student pages negotiate a Team Pact in the browser. A 10-field work card crosses origins only after consent, and contact details stay local.",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -15,8 +15,7 @@
     "check:data": "node scripts/verify-data.mjs",
     "check:local": "node scripts/check.mjs",
     "build:networks": "node scripts/build-networks.mjs",
-    "conformance": "node scripts/conformance-local.mjs",
-    "screenshots": "node scripts/screenshots.mjs"
+    "conformance": "node scripts/conformance-local.mjs"
   },
   "devDependencies": {
     "playwright": "1.66.1"

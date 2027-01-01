@@ -2,12 +2,13 @@
   "protocol": "opencall-relay-link/v1",
   "exports": [
     {
-      "network": "directory_agent",
-      "front_man": "directory_agent",
+      "network": "peer_agent",
+      "front_man": "peer_agent",
       "aliases": [
-        "directory_agent"
+        "peer_agent",
+        "peer_pact_agent"
       ],
-      "url": "directory_agent"
+      "url": "peer_agent"
     }
   ],
   "imports": [],

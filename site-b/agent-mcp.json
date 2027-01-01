@@ -1,7 +1,7 @@
 {
   "protocol": "opencall-relay-agent-mcp/v1",
-  "network": "directory_agent",
-  "front_man": "directory_agent",
+  "network": "peer_agent",
+  "front_man": "peer_agent",
   "available": false,
   "reason": "Static bundle. The Relay Console uses the public relay_agent module; no MCP host is needed."
 }

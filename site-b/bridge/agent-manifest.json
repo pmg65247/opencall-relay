@@ -1,7 +1,7 @@
 {
   "networks": [
     {
-      "name": "directory_agent"
+      "name": "peer_agent"
     }
   ],
   "actions": {
