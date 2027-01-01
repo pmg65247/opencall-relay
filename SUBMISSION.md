@@ -126,7 +126,7 @@ Base 30, shared themes 0–15, two-way skill complement 0–30, weekly hours 0�
 
 - [x] Site A is public and loads with CORS: https://pmg65247.github.io/opencall-relay/
 - [x] Site B is public and loads with CORS: https://pmg65247.github.io/opencall-directory/
-- [ ] Live flow checked after the Team Pact push in a real browser
+- [x] Live flow checked after the Team Pact push in a real browser on January 1, 2027 (see `docs/conformance-status.md`)
 - [ ] Video recorded (under 2 minutes, public on YouTube, entrant explains the work)
 - [ ] Video URL added here and on Devpost
 - [ ] Devpost form filled: description, screenshots, live URL, repo, optional tools

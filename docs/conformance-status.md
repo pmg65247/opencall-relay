@@ -27,6 +27,15 @@ The real two-site flow was run in the preview browser against the rebuilt pages 
 
 The Node tests (`npm run check:local`, 30 tests) also cover the protocol, scoring, card sanitizer canaries, origin checks, CORS, 404/403 paths and the two-origin server.
 
+## Live HTTPS check (January 1, 2027)
+
+After pushing commit `35da276` (Site A) and mirror commit `8ef1aaa` (Site B):
+
+- `https://pmg65247.github.io/opencall-relay/agent-manifest.json` returned HTTP 200 with `teampact/1`; `https://pmg65247.github.io/opencall-directory/data/peer.json` returned HTTP 200 with `teampact-peer/1`.
+- The live Site A → Site B flow ran in the preview browser: first consent card named `https://pmg65247.github.io/opencall-directory/` with 0 log entries before approval; then HTTP 200 reads for peer manifest, network, peer agent module and `peer.json`; `hello → ready`, `offer → counter`; **90/100** with one `team_size` item and a proposed team of 3; second consent card; `commit → pact`; local Markdown draft with team size 3 and the sample-peer note.
+- The live Site B page loads its sample peer card, standing rules, target call with the Jan 11, 2027, 8:00 am PT deadline, and the optional assistant.
+- The optional assistant on both live sites reached its normal "needs your AI provider key" state, so the official runtime and page actions loaded on public hosting. A clean reload showed all requests HTTP 200; no application errors occurred in the Relay Console flow. No 403s appeared on the live site; earlier 403s were only the signed preview host blocking the runtime's `credentials: "omit"` manifest fetch.
+
 ## Rerun on HTTPS or with a browser
 
 On a machine with Chrome or Chromium:
