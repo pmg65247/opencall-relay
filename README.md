@@ -99,7 +99,7 @@ The live log uses honest labels: `A → B` for messages from the student agent, 
 
 Two GitHub Pages project sites under the same account share one origin. The browser still fetches the files and the flow works at the two default Pages URLs, but that production setup is not a cross-origin test. For a true second origin in production, put the `site-b/` contents on a different host (Cloudflare Pages, Netlify, a Vercel static project, or a GitHub Pages site with a custom domain), then set it in `config.js` or pass `?directory=https://…` to Site A. The demo script uses the local loopback origins because they are a real two-origin split with zero setup.
 
-Site B's CORS headers come from its static host. Both GitHub Pages and the common static hosts send `Access-Control-Allow-Origin: *`. Check it with `curl` after deploy; the local server in this repo sends it for every GET and OPTIONS response.
+Site B's CORS headers come from its static host. Both GitHub Pages and the common static hosts send `Access-Control-Allow-Origin: *`. Check it with `curl` on the live sites; the local server in this repo sends it for every GET and OPTIONS response.
 
 ## Privacy and consent by design
 
@@ -301,7 +301,7 @@ The consent card and raw-file reader are packaged separately in [`widget/`](widg
 - [widget/opencall-relay-consent.js](widget/opencall-relay-consent.js) — ES module, no dependencies, no build step.
 - [widget/opencall-relay-consent.css](widget/opencall-relay-consent.css) — scoped styles and mobile layout.
 - [widget/README.md](widget/README.md) — copy-paste usage, options and safety notes.
-- [widget/index.html](widget/index.html) — standalone demo page; after deploy: `https://pmg65247.github.io/opencall-relay/widget/`.
+- [widget/index.html](widget/index.html) — standalone demo page; live at `https://pmg65247.github.io/opencall-relay/widget/`.
 - [widget/package.json](widget/package.json) — metadata for publishing or copying.
 
 Site A imports the same two files. Other teams can copy the files into any static site and wait for `mountConsentCard(...)` to resolve to `"allow"` before they fetch or send anything.
