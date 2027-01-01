@@ -9,7 +9,7 @@
 1. Open a terminal in the repo and run `npm run serve`.
 2. Open Site B at `http://localhost:8081/` and Site A at `http://127.0.0.1:8080/?plan=2026-12-25` in two tabs of the same browser window. These are two real origins because the host names differ.
 3. Make the browser window 1280–1440 px wide. Set browser zoom to 100%. Close extra tabs and notifications.
-4. Check that the Site A plan date is `2026-12-25`. If the date is after Feb 1, 2027, use the URL above so the snapshot date stays active.
+4. Check that the Site A plan date is `2026-12-25` (the URL sets it). After Feb 1, 2027 Site A also falls back to this date without the query.
 5. Speak in your own voice. Devpost requires the entrant to explain the project. Record with a screen recorder that shows the browser address bar.
 
 **Recording beats**
@@ -20,7 +20,7 @@
 | 0:08–0:17 | Site A tab (`127.0.0.1:8080`), top hero and the Relay Console. | "This is the student site, on a separate origin. My claim: any static website can be a callable agent, with consent first. No server, no API key." |
 | 0:17–0:25 | Point at the student card fields and the hard limits list. | "The student card is a demo persona. It keeps ten fields that can leave this page. My name, school and keys never enter the card." |
 | 0:25–0:35 | Click **Start lookup**. The consent card appears. Move the pointer over the shared list and the stays-local list. Do not approve yet. | "Before a single request leaves this page, I get a plain consent card. This is what will be shared. This stays on my device. If I decline, no request is made." |
-| 0:35–0:38 | Click **Approve this lookup**. The results and live log appear. | "I approve." |
+| 0:35–0:38 | Click **Allow this lookup**. The results and live log appear. | "I approve." |
 | 0:38–0:50 | Scroll to the live log and raw files. Point at the lines for `agent-manifest.json`, `directory_agent.network.json`, the module and `data/calls.json`, then the hello and search messages. | "Watch the live log. The student agent fetches the directory's public manifest, network file, agent module and call data over HTTP, with CORS and no key. Then the two agents exchange hello, search and negotiate." |
 | 0:50–0:58 | Scroll back to the top matches. Point at the 97 scores and the reasons. | "The directory agent reads only the ten allowed fields, checks eligibility and deadlines, and scores fit. Open Agentic Web and Hack-Nation both score 97. Conflicts show in plain words." |
 | 0:58–1:07 | Click **Review shortlist & pitch pack**. The second consent card appears. Pause on it, then click **Approve and build my pack**. The pitch pack appears. | "A second card comes before the pitch pack. When I approve, I get a tailored outline and checklist for three calls. It stays in this tab. Nothing is emailed, posted or submitted." |

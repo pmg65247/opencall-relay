@@ -5,7 +5,7 @@
 **Deadline:** January 11, 2027, 8:00 am PT  
 **License:** MIT
 
-> **Before you submit:** this file is ready to copy into Devpost, but the project is **not deployed and the video is not recorded yet**. Replace the bracketed links after you finish the steps in [README.md → Deploy to GitHub Pages](README.md#deploy-to-github-pages-two-urls) and record the video from [demo/script.md](demo/script.md). Do not claim a link works until you have opened it in a signed-out browser.
+> **Before you submit:** both repos are public and both sites are live on GitHub Pages (verified January 1, 2027). The demo video is **not recorded yet**, and the alternate-host URL is optional. Record the video from [demo/script.md](demo/script.md), paste the public YouTube link below, then submit. Open every link in a signed-out browser before you submit.
 
 ## Devpost fields
 
@@ -21,12 +21,13 @@ Any static website can be a callable agent. It publishes its agent code and data
 
 | Field | Value |
 | --- | --- |
-| Open spec (`SPEC.md`) | `https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md` — **verify after push** |
-| Public student site (Site A) | `https://pmg65247.github.io/opencall-relay/` — **verify after deploy** |
-| Public directory site (Site B) | `https://pmg65247.github.io/opencall-directory/` — **verify after deploy** |
-| True second-origin Site B (recommended) | `[your alternate-host URL, e.g. https://opencall-directory.pages.dev/]` |
-| Source repository | `https://github.com/pmg65247/opencall-relay` — **verify after push** |
-| Reusable widget demo | `https://pmg65247.github.io/opencall-relay/widget/` — **verify after deploy** |
+| Open spec (`SPEC.md`) | `https://github.com/pmg65247/opencall-relay/blob/main/SPEC.md` |
+| Public student site (Site A) | `https://pmg65247.github.io/opencall-relay/` |
+| Public directory site (Site B) | `https://pmg65247.github.io/opencall-directory/` |
+| True second-origin Site B (recommended) | `[optional: your alternate-host URL, e.g. https://opencall-directory.pages.dev/]` |
+| Source repository | `https://github.com/pmg65247/opencall-relay` |
+| Site B mirror repository | `https://github.com/pmg65247/opencall-directory` |
+| Reusable widget demo | `https://pmg65247.github.io/opencall-relay/widget/` |
 | Demo video (YouTube, public) | `[paste the PUBLIC YouTube link here]` |
 | Video length | `[e.g. 1:26 — must be under 2:00]` |
 
@@ -114,14 +115,14 @@ What I do **not** claim: this is not a standards-body specification and has no o
 ### What's next
 
 - Get one independent implementation of `opencall-relay/1` (another static site that acts as caller or publisher) to test whether the spec is readable and complete.
-- Deploy Site B on a different host from Site A in production and run the full flow across real HTTPS origins.
+- Deploy Site B on a host different from Site A and run the full flow across real HTTPS origins. The default GitHub Pages pair shares one origin.
 - Sandbox the publisher module in a worker so a caller does not trust imported code with its full page privileges.
 - Test the optional BYOK assistant with real model keys from Otari and OpenRouter.
 - Keep listings fresh with a small manual verification pass and update the snapshot date.
 
 ### Try it out
 
-1. Open **Site A** (`[Site A public URL]`) and **Site B** (`[Site B public URL]`).
+1. Open **Site A** (`https://pmg65247.github.io/opencall-relay/`) and **Site B** (`https://pmg65247.github.io/opencall-directory/`).
 2. On Site A, click **Start lookup**. Read the consent card and approve it.
 3. Watch the live log and raw files fill in. Read the top matches, reasons, conflicts and pitch outlines.
 4. Click **Review shortlist & pitch pack**, approve the second card, and copy or download the pitch pack. Confirm that nothing was sent or posted.
@@ -157,18 +158,18 @@ Optional mobile shots: `14-mobile-student.png`, `15-mobile-consent.png`, `16-mob
 
 ## What Pushpit must do next
 
-Do these in order. The build is finished and locally verified; the remaining items are accounts, deployment, recording and form fields.
+Do these in order. The build, tests, push and Pages deploy are done. The remaining items are an optional alternate host, recording, Devpost fields and submission.
 
-- [ ] **1. Check the repo once.** Run `npm run check:local`; it should print `Local checks: PASS`. Run `npm run serve` and click through the local flow once in a browser.
-- [ ] **2. Push the main repo.** Create an empty public repo `pmg65247/opencall-relay` on GitHub, run the main-repo commands in [README.md → Deploy to GitHub Pages](README.md#deploy-to-github-pages-two-urls), and enable Pages from `main` / root. Confirm `https://pmg65247.github.io/opencall-relay/` loads and the widget demo at `/widget/` loads.
-- [ ] **3. Publish Site B.** Create an empty public repo `pmg65247/opencall-directory`, copy `site-b/` contents to a clean folder, push as that repo's root, and enable Pages. Confirm `https://pmg65247.github.io/opencall-directory/` loads with 10 cards.
-- [ ] **4. Make the production split truly cross-origin.** Deploy the same `site-b/` contents to an alternate static host (Cloudflare Pages or Netlify are free) or add a custom domain to the Site B Pages repo. Set that URL in `config.js` or use `?directory=`. Confirm the Site A log reads all files from that different origin.
-- [ ] **5. Verify the deployed flow.** Open Site A in a signed-out/incognito window. Click **Start lookup**, approve, check matches and the live log, approve the second card, download the pack, and test one offline URL for the error card. Check the browser console has no errors. Check `curl -sI https://pmg65247.github.io/opencall-directory/agent-manifest.json` shows HTTP 200 and `access-control-allow-origin: *`.
+- [x] **1. Check the repo.** `npm run check:local` passed: data check + 33 Node tests, 0 failures (January 1, 2027).
+- [x] **2. Push the main repo and enable Pages.** `https://github.com/pmg65247/opencall-relay` is public, Pages serves `main` / root, and `https://pmg65247.github.io/opencall-relay/` loads with the widget demo at `/widget/`.
+- [x] **3. Publish Site B.** `https://github.com/pmg65247/opencall-directory` is public, Pages serves `main` / root, and `https://pmg65247.github.io/opencall-directory/` loads with the directory.
+- [x] **4. Verify the deployed flow.** In a browser on the live Site A: 0 directory requests before consent, all four reads after consent, matches and pitch pack built, no requests after the pack, 0 console errors. `agent-manifest.json` returns HTTP 200 with `access-control-allow-origin: *`.
+- [ ] **5. Optional: make the production split truly cross-origin.** Deploy the same `site-b/` contents to an alternate static host (Cloudflare Pages or Netlify are free) or add a custom domain to the Site B repo. Set that URL in `config.js` or use `?directory=`. Confirm the Site A log reads all files from that different origin. The default GitHub Pages pair shares one origin; the local loopback demo shows the true split.
 - [ ] **6. Record the video in your own voice.** Follow [demo/script.md](demo/script.md). Start `npm run serve`; use `http://127.0.0.1:8080/?plan=2026-12-25` and `http://localhost:8081/` so both origins show in the address bar. Keep the final video under 90 seconds (Devpost allows under 2 minutes). Trim dead time.
 - [ ] **7. Upload to YouTube as Public.** Title it `OpenCall Relay — any static site can be a callable agent | Cognizant Open Agentic Web Challenge`. In a signed-out window, confirm the video plays, is audible, is public, and is under 2 minutes. Put the link in this file and on Devpost.
 - [ ] **8. Optional: verify the real-model chat path with your own key.** Open the assistant on each deployed site, paste your own Otari or OpenRouter key in the model settings, ask one question, and confirm a reply. Do not show the key on camera or paste it into any file. If you do not test this, the deterministic Relay Console demo still meets the brief; do not claim a live model reply was shown.
 - [ ] **9. Refresh Devpost screenshots if needed.** Use fresh screenshots from the deployed sites, or upload the local ones in `screenshots/`. Include the consent card, matches/log, Site B listings and an error state.
-- [ ] **10. Fill in Devpost and submit early.** Paste the fields above, replace all bracketed links, add the built-with tags, upload screenshots and the public YouTube link. Submit before **January 11, 2027, 8:00 am PT** — aim for January 10. After submitting, open the Devpost page while signed out and click every link, including the video, both sites, the spec, the repo and the widget.
+- [ ] **10. Fill in Devpost and submit early.** Paste the fields above, replace the remaining bracketed links (video and optional alternate host), add the built-with tags, upload screenshots and the public YouTube link. Submit before **January 11, 2027, 8:00 am PT** — aim for January 10. After submitting, open the Devpost page while signed out and click every link, including the video, both sites, the spec, the repo and the widget.
 - [ ] **11. Keep proof.** Do not make the repo private, delete the video, or change the Site B URL after submission without updating Devpost. Save confirmation emails and the Devpost URL.
 
 If the optional Otari credits require an account email, use your own Otari account email. The project works without any Otari key in the deterministic demo.

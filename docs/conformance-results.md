@@ -81,5 +81,5 @@ Then set `CONFORMANCE_OTARI_API_KEY` in your own shell (never commit it) if you 
 ## Not covered by this check
 
 - A real LLM reply from Otari or OpenRouter (`P2` skipped, no key).
-- Production HTTPS and production cross-origin headers (sites not deployed yet).
+- Production HTTPS and production cross-origin headers (sites were not deployed when this check ran; they went live on GitHub Pages on January 1, 2027).
 - The custom two-origin Relay Console flow. That flow is covered by `npm test` and the Playwright walkthrough (`screenshots/walkthrough.json`: 22/22 checks, 0 console errors).

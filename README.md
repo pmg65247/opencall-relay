@@ -6,12 +6,12 @@
 
 Built by **Pushpit Maggo** for the **Cognizant Open Agentic Web Challenge** (deadline January 11, 2027, 8:00 am PT). MIT licensed.
 
-> **Handoff status:** everything here was built and tested locally. It has **not** been pushed to GitHub or deployed yet, and the video has not been recorded. Default URLs below are where each site goes after the deploy steps are followed.
+> **Status:** both repos are public and both sites are live on GitHub Pages. The demo video is not recorded and the Devpost entry is not submitted yet. The live URLs are below.
 
-| What | Default URL after deploy | Source |
+| What | Live URL | Source |
 | --- | --- | --- |
 | **Site A — student portfolio agent** | `https://pmg65247.github.io/opencall-relay/` | project root |
-| **Site B — open-call directory** | `https://pmg65247.github.io/opencall-directory/` | `site-b/` |
+| **Site B — open-call directory** | `https://pmg65247.github.io/opencall-directory/` | `site-b/` (mirrored to its own repo) |
 | **Reusable consent widget demo** | `https://pmg65247.github.io/opencall-relay/widget/` | `widget/` |
 | **Source code** | `https://github.com/pmg65247/opencall-relay` | this repo |
 
@@ -22,7 +22,7 @@ Built by **Pushpit Maggo** for the **Cognizant Open Agentic Web Challenge** (dea
 Site A is the student site. Site B is OpenCall Directory. They run on two real origins: `http://127.0.0.1:8080/` and `http://localhost:8081/`.
 
 1. The visitor on Site A clicks **Start lookup**. A consent card names Site B, the 10 card fields that will leave, and the facts that stay local. **Nothing has been fetched yet.**
-2. The visitor clicks **Approve this lookup**. Site A's agent reads Site B's public files over HTTP:
+2. The visitor clicks **Allow this lookup**. Site A's agent reads Site B's public files over HTTP:
    `agent-manifest.json` → `directory_agent.network.json` → `relay/directory-agent.js` (a real cross-origin ES module import) → `data/calls.json` (read by the directory agent itself).
 3. The two agents exchange `hello → ready`, `search → matches`, `negotiate → plan`. The directory agent reads only the 10 allowed fields. For the default card and a December 25, 2026 planning date, it checks 10 calls and returns 5 eligible ones. The top three are Open Agentic Web (97/100), Hack-Nation Global AI (97/100) and SyntaxHacks (90/100). Each comes with plain reasons, conflicts and a three-step pitch outline.
 4. The visitor picks up to three calls. A **second** consent card appears before the pitch pack is built. The pack is local Markdown. **Nothing is emailed, posted, submitted or sent to any organizer.**
@@ -127,7 +127,7 @@ fit = clamp(0, 100,
 
 - **Hard eligibility comes first.** Age, student-only status and region scope can exclude a call. Deadlines already passed are excluded with `deadline_passed`.
 - **Conflicts** are `travel`, `team_size`, `tool_requirement`, `not_enough_time`, and `too_close` (fewer than 7 days left). A conflict lowers the score but does not hide an eligible call.
-- **Planning date.** Days left are counted from the planning date, which defaults to the snapshot date and is shown in the log and result header. It is not the student's birthday or any private date. `?plan=2027-01-05` shows the tight-deadline conflicts; after Feb 1, 2027 the page falls back to Dec 25, 2026 so the demo stays usable.
+- **Planning date.** Days left are counted from the planning date, which defaults to today's date and is shown in the log and result header. It is not the student's birthday or any private date. `?plan=2026-12-25` uses the snapshot date; `?plan=2027-01-05` shows the tight-deadline conflicts. After Feb 1, 2027 the page falls back to Dec 25, 2026 so the demo stays usable.
 - **Effort hours are app estimates**, labeled as estimates in `data/calls.json` and on both pages. They are not organizer figures.
 
 ## The ten real open calls
@@ -206,7 +206,8 @@ git clone https://github.com/cognizant-ai-labs/agentic-web reference/agentic-web
 
 | Check | Result |
 | --- | --- |
-| `npm run check:local` | **PASS** — data check + 33 Node tests, 0 failures (re-run December 31, 2026) |
+| `npm run check:local` | **PASS** — data check + 33 Node tests, 0 failures (re-run January 1, 2027) |
+| Deployed GitHub Pages flow (browser) | **PASS** — both sites HTTP 200, CORS `*`, 0 directory requests before consent, all four reads after consent, matches and pack built, 0 console errors (January 1, 2027) |
 | Official conformance, both sites | **PASS** — 26 PASS, 1 WARN (`S2` local HTTP), 1 INFO (`P2` real model skipped, no key), 0 FAIL each (December 25, 2026) |
 | `npm run screenshots` (Playwright) | **PASS** — 22/22 checks, 0 console errors; see [screenshots/walkthrough.json](screenshots/walkthrough.json) (re-run December 31, 2026) |
 | Widget demo page | Approve and decline both resolve, the raw manifest renders, no console errors |
@@ -227,66 +228,45 @@ npm run serve
 Open **Site A**: `http://127.0.0.1:8080/?plan=2026-12-25`  
 Open **Site B**: `http://localhost:8081/`
 
-The two host names make the sites separate origins on loopback. Click **Start lookup**, read the consent card, click **Approve this lookup**, then **Review shortlist & pitch pack** and approve the second card. The raw manifests and live log are below the results. Reload with `?plan=2027-01-05` to show the tight-deadline conflicts. To test error handling, replace the directory URL with `http://localhost:59999/`, start a lookup and approve; the page shows a clear error card and no matches.
+The two host names make the sites separate origins on loopback. Click **Start lookup**, read the consent card, click **Allow this lookup**, then **Review shortlist & pitch pack** and approve the second card. The raw manifests and live log are below the results. Reload with `?plan=2027-01-05` to show the tight-deadline conflicts. To test error handling, replace the directory URL with `http://localhost:59999/`, start a lookup and approve; the page shows a clear error card and no matches.
 
 To use a deployed Site B locally, open Site A with `?directory=https://your-directory.example/`. The URL must be HTTPS unless it is loopback.
 
-## Deploy to GitHub Pages (two URLs)
+## Deployed on GitHub Pages (two URLs)
 
-These are the exact steps for Pushpit. Run them from the project folder. They create the local commits and push to public repos under `pmg65247`; make sure you are signed in to GitHub and have `git` configured.
+Both repos are public and both sites are live. This section records what was done on January 1, 2027, and how to update each site.
 
-### 1. Push the main repo (Site A + `site-b/` source + widget + docs)
+| Repo | What it serves | Live URL |
+| --- | --- | --- |
+| [`pmg65247/opencall-relay`](https://github.com/pmg65247/opencall-relay) | Site A, `site-b/` source, widget, docs | `https://pmg65247.github.io/opencall-relay/` |
+| [`pmg65247/opencall-directory`](https://github.com/pmg65247/opencall-directory) | Site B at the repo root | `https://pmg65247.github.io/opencall-directory/` |
 
-Create an empty public repo `pmg65247/opencall-relay` on GitHub.
+Both repos use **Repo → Settings → Pages → Deploy from a branch**, branch `main`, folder `/ (root)`, with HTTPS enforced. The `.nojekyll` files at the root and in `site-b/` keep GitHub Pages from running Jekyll. Pages rebuilds in 1–3 minutes after a push.
 
-**If you are starting from the delivered local repo:** the commit already exists on branch `freebuff/862b748702caa31d3639ec29`, and there is no remote. Run these three lines, then skip the full block below:
+### Update Site A or shared files
 
-```bash
-git branch -M main
-git remote add origin https://github.com/pmg65247/opencall-relay.git
-git push -u origin main
-```
-
-**If you exported the files into a fresh folder**, run:
+Clone the main repo (or work in this project folder), make the change, then commit and push to `main`:
 
 ```bash
-git init -b main
 git add .
-git commit -m "OpenCall Relay: static-site agents with a consent gate"
-git remote add origin https://github.com/pmg65247/opencall-relay.git
-git push -u origin main
+git commit -m "Describe the change"
+git push origin main
 ```
 
-Or, with the GitHub CLI: `gh repo create pmg65247/opencall-relay --public --source=. --remote=origin --push`.
+### Update Site B
 
-Then open **Repo → Settings → Pages**:
-
-- **Source:** Deploy from a branch
-- **Branch:** `main`, folder `/ (root)`
-- **Save**
-
-Wait 1–3 minutes. Site A should load at `https://pmg65247.github.io/opencall-relay/`. The widget demo is at `https://pmg65247.github.io/opencall-relay/widget/`. The `.nojekyll` files at the repo root and in `site-b/` keep GitHub Pages from running Jekyll.
-
-### 2. Publish Site B at its own project URL
-
-Create an empty public repo `pmg65247/opencall-directory`, then copy the contents of `site-b/` to a clean folder and push it as that repo's root:
+`site-b/` in the main repo is the source of truth. The `opencall-directory` repo is a mirror of that folder at its root. Copy the folder into a clone of the mirror, then commit and push:
 
 ```bash
-mkdir -p /tmp/opencall-directory
+git clone https://github.com/pmg65247/opencall-directory.git /tmp/opencall-directory
 cp -R site-b/. /tmp/opencall-directory/
 cd /tmp/opencall-directory
-git init -b main
-git add .
-git commit -m "Publish OpenCall Directory (Site B)"
-git remote add origin https://github.com/pmg65247/opencall-directory.git
-git push -u origin main
+git add -A
+git commit -m "Update OpenCall Directory"
+git push origin main
 ```
 
-In that repo, open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`, **Save**. Site B should load at `https://pmg65247.github.io/opencall-directory/`.
-
-If you edit `site-b/` later, repeat the copy, commit and push in this mirror repo so the deployed Site B stays in sync with the source.
-
-### 3. Make the production pair truly cross-origin (recommended)
+### Make the production pair truly cross-origin (recommended)
 
 The two GitHub Pages URLs share the origin `https://pmg65247.github.io`, so use one of these for a real second origin:
 
@@ -301,7 +281,7 @@ directoryUrl: "https://opencall-directory.pages.dev/",
 
 or open Site A with `?directory=https://opencall-directory.pages.dev/`. Commit and push the `config.js` change. The default in `config.js` is already `https://pmg65247.github.io/opencall-directory/`.
 
-### 4. Verify the deployed sites
+### Verify the deployed sites
 
 ```bash
 curl -sI https://pmg65247.github.io/opencall-directory/agent-manifest.json | grep -iE 'HTTP/|access-control-allow-origin|cross-origin-resource-policy'
@@ -310,7 +290,7 @@ curl -s https://pmg65247.github.io/opencall-directory/data/calls.json | head -c 
 
 - Both pages must load over HTTPS with no mixed-content warnings.
 - `agent-manifest.json` must return `200` and `access-control-allow-origin: *` (GitHub Pages does).
-- On Site A, click **Start lookup**; the default directory URL should be the deployed Site B. The log should show HTTP 200 for all six reads and `hello`/`ready`/`search`/`matches`.
+- On Site A, click **Start lookup**; the default directory URL should be the deployed Site B. The log should show HTTP 200 for all four directory reads and `hello`/`ready`/`search`/`matches`.
 - If the two production URLs share an origin, verify the true split by opening Site A with `?directory=` set to your alternate-host Site B. The local loopback demo also shows the split.
 - If you use `?directory=` in a video or screenshot, show the address bar so the two origins are visible.
 
@@ -328,7 +308,7 @@ Site A imports the same two files. Other teams can copy the files into any stati
 
 ## Demo video
 
-The ready-to-record script is [demo/script.md](demo/script.md). It is designed for **84 seconds**, under both the 2-minute Devpost limit and the 90-second project brief. It shows the directory, the student card, consent card 1, the live cross-origin reads and log, matches and conflicts, consent card 2, the pitch pack, offline-directory error handling, and the optional BYOK assistant.
+The ready-to-record script is [demo/script.md](demo/script.md). It is designed for **86 seconds**, under both the 2-minute Devpost limit and the 90-second project brief. It shows the directory, the student card, consent card 1, the live cross-origin reads and log, matches and conflicts, consent card 2, the pitch pack, offline-directory error handling, and the optional BYOK assistant.
 
 Pushpit must record it in his own voice, upload it to YouTube as **Public**, and put the link in [SUBMISSION.md](SUBMISSION.md) and on Devpost.
 
@@ -365,9 +345,9 @@ SUBMISSION.md                                Devpost fields, video link placehol
 
 ## Limitations and honest scope
 
-- **Not deployed yet.** No production URLs, YouTube video or Devpost entry exist at handoff. The instructions above are what remains.
+- **Deployed, but the video and Devpost entry are not done.** Both sites are live on GitHub Pages. The YouTube video and Devpost entry are what remain.
 - **Data is a snapshot.** Facts were checked on December 25, 2026 from official pages. Organizers can change rules. Some secondary details are marked unverified in the data and [docs/verified-calls.md](docs/verified-calls.md); confidence is per call.
-- **No production cross-origin test has run yet.** The two-origin split is verified on loopback (`127.0.0.1:8080` vs `localhost:8081`). The default GitHub Pages pair shares one origin; use an alternate host or custom domain for true separation.
+- **The default production pair shares one origin.** The two-origin split is verified on loopback (`127.0.0.1:8080` vs `localhost:8081`). The two GitHub Pages URLs share `https://pmg65247.github.io`; use an alternate host or custom domain for true separation in production.
 - **The core matching is rules, not an LLM.** That is deliberate: the flow is deterministic, testable and free. The official assistant is optional and needs the visitor's own key; its real-model path was not exercised here because no key was available.
 - **The agent runs in the caller's browser.** There is no Site B server, database or POST endpoint. The directory's module and data are fetched over HTTP from Site B's origin. The page, log and README say this plainly.
 - **Loading a publisher module trusts that publisher.** Imported code runs with the caller page's privileges. v1 checks that the module is on the publisher's origin but does not sandbox it. Only load publishers you trust; a sandboxed worker is future work.
